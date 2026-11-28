@@ -5,7 +5,7 @@ public class ConfigManager : ManagerBase<ConfigManager>
     [SerializeField] private ConfigSetting configSetting;
 
     /// <summary>
-    /// 获取配置
+    ///     获取配置
     /// </summary>
     /// <typeparam name="T">具体的配置类型</typeparam>
     /// <param name="configTypeName">配置类型名称</param>

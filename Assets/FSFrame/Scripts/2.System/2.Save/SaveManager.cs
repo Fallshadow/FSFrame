@@ -10,18 +10,18 @@ using UnityEngine;
 [Serializable]
 public class SaveItem
 {
-    public int SaveID { get; private set; }
-    public DateTime LastSaveTime  { get; private set; }
-
     public SaveItem(int saveID, DateTime lastSaveTime)
     {
-        this.SaveID = saveID;
-        this.LastSaveTime = lastSaveTime;
+        SaveID = saveID;
+        LastSaveTime = lastSaveTime;
     }
+
+    public int SaveID { get; private set; }
+    public DateTime LastSaveTime { get; private set; }
 
     public void UpdateTime(DateTime lastSaveTime)
     {
-        this.LastSaveTime = lastSaveTime;
+        LastSaveTime = lastSaveTime;
     }
 }
 
@@ -32,21 +32,15 @@ public static partial class SaveManager
 
     private static readonly string saveDirpath;
     private static readonly string settingDirPath;
-    
+
     static SaveManager()
     {
         saveDirpath = Application.persistentDataPath + "/" + saveDirName;
         settingDirPath = Application.persistentDataPath + "/" + settingDirName;
 
-        if (Directory.Exists(saveDirpath) == false)
-        {
-            Directory.CreateDirectory(saveDirpath);
-        }
+        if (Directory.Exists(saveDirpath) == false) Directory.CreateDirectory(saveDirpath);
 
-        if (Directory.Exists(settingDirPath) == false)
-        {
-            Directory.CreateDirectory(settingDirPath);
-        }
+        if (Directory.Exists(settingDirPath) == false) Directory.CreateDirectory(settingDirPath);
 
         InitSaveManagerData();
     }
@@ -57,7 +51,7 @@ public static partial class SaveManager
     {
         SaveObjectToFile(saveObject, settingDirPath + "/" + fileName);
     }
-    
+
     public static void SaveGlobalSetting(object saveObject)
     {
         SaveGlobalSetting(saveObject, saveObject.GetType().Name);
@@ -67,7 +61,7 @@ public static partial class SaveManager
     {
         return LoadObjectByFile<T>(settingDirPath + "/" + fileName);
     }
-    
+
     public static T LoadGlobalSetting<T>() where T : class
     {
         return LoadGlobalSetting<T>(typeof(T).Name);
@@ -77,47 +71,35 @@ public static partial class SaveManager
 
 
     #region 关于缓存
-    
+
     // 缓存存档中的对象
-    private static Dictionary<int, Dictionary<string, object>> cacheDic =
-        new Dictionary<int, Dictionary<string, object>>();
-    
+    private static readonly Dictionary<int, Dictionary<string, object>> cacheDic = new();
+
     private static void SetCache(int saveID, string fileName, object saveObject)
     {
-        if (cacheDic.TryGetValue(saveID, out Dictionary<string, object> saveDic))
+        if (cacheDic.TryGetValue(saveID, out var saveDic))
         {
             if (saveDic.ContainsKey(fileName))
-            {
                 cacheDic[saveID][fileName] = saveObject;
-            }
             else
-            {
                 cacheDic[saveID].Add(fileName, saveObject);
-            }
         }
         else
         {
-            cacheDic.Add(saveID, new Dictionary<string, object>(){{fileName, saveObject}});
+            cacheDic.Add(saveID, new Dictionary<string, object> { { fileName, saveObject } });
         }
     }
 
     private static T GetCache<T>(int saveID, string fileName) where T : class
     {
-        if (cacheDic.TryGetValue(saveID, out Dictionary<string, object> saveDic))
+        if (cacheDic.TryGetValue(saveID, out var saveDic))
         {
-            if (saveDic.ContainsKey(fileName))
-            {
-                return cacheDic[saveID][fileName] as T;
-            }
-            else
-            {
-                return null;
-            }
-        }
-        else
-        {
+            if (saveDic.ContainsKey(fileName)) return cacheDic[saveID][fileName] as T;
+
             return null;
         }
+
+        return null;
     }
 
     private static void RemoveCache(int saveID)
@@ -126,15 +108,15 @@ public static partial class SaveManager
     }
 
     #endregion
-    
+
     #region 关于对象
-    
+
     // 使用对象名称直接保存到指定 ID 存档
     public static void SaveObjectToSaveItem(object saveObject, int saveID = 0)
     {
         SaveObjectToSaveItem(saveObject, saveObject.GetType().Name, saveID);
     }
-    
+
     public static void SaveObjectToSaveItem(object saveObject, SaveItem saveItem)
     {
         SaveObjectToSaveItem(saveObject, saveObject.GetType().Name, saveItem);
@@ -143,22 +125,22 @@ public static partial class SaveManager
     // 保存对象到 ID 存档并起名
     public static void SaveObjectToSaveItem(object saveObject, string saveFileName, int saveID = 0)
     {
-        string dirPath = GetSaveItemSavePath(saveID, true);
-        string savePath = dirPath + "/" + saveFileName;
+        var dirPath = GetSaveItemSavePath(saveID);
+        var savePath = dirPath + "/" + saveFileName;
         SaveObjectToFile(saveObject, savePath);
-        
-        GetSaveItem(saveID).UpdateTime(DateTime.Now);                                                   
+
+        GetSaveItem(saveID).UpdateTime(DateTime.Now);
         SetCache(saveID, saveFileName, saveObject);
         SaveSaveMangerData();
     }
-    
+
     public static void SaveObjectToSaveItem(object saveObject, string saveFileName, SaveItem saveItem)
     {
-        string dirPath = GetSaveItemSavePath(saveItem.SaveID, true);
-        string savePath = dirPath + "/" + saveFileName;
+        var dirPath = GetSaveItemSavePath(saveItem.SaveID);
+        var savePath = dirPath + "/" + saveFileName;
         SaveObjectToFile(saveObject, savePath);
-        
-        saveItem.UpdateTime(DateTime.Now);                                                   
+
+        saveItem.UpdateTime(DateTime.Now);
         SetCache(saveItem.SaveID, saveFileName, saveObject);
         SaveSaveMangerData();
     }
@@ -168,54 +150,50 @@ public static partial class SaveManager
     {
         return LoadObjectBySaveItem<T>(typeof(T).Name, saveID);
     }
-    
+
     public static T LoadObjectBySaveItem<T>(SaveItem saveItem) where T : class
     {
         return LoadObjectBySaveItem<T>(typeof(T).Name, saveItem);
     }
-    
+
     // 根据 ID 和 名称 加载对象
     public static T LoadObjectBySaveItem<T>(string saveFileName, int saveID = 0) where T : class
     {
-        T obj = GetCache<T>(saveID, saveFileName);
+        var obj = GetCache<T>(saveID, saveFileName);
         if (obj != null) return obj;
-        
-        string dirPath = GetSaveItemSavePath(saveID);
-        if(dirPath == null) return null;
-        string savePath = dirPath + "/" + saveFileName;
+
+        var dirPath = GetSaveItemSavePath(saveID);
+        if (dirPath == null) return null;
+        var savePath = dirPath + "/" + saveFileName;
         obj = LoadObjectByFile<T>(savePath);
         // 如果本地有存档，然后一开始游戏就加载，这个时候拿出来也要缓存下
         SetCache(saveID, saveFileName, obj);
         return obj;
     }
-    
+
     public static T LoadObjectBySaveItem<T>(string saveFileName, SaveItem saveItem) where T : class
     {
         return LoadObjectBySaveItem<T>(saveFileName, saveItem.SaveID);
     }
 
     #endregion
-    
+
     #region 工具函数
-    
-    private static BinaryFormatter binaryFormatter = new BinaryFormatter();
+
+    private static readonly BinaryFormatter binaryFormatter = new();
 
     private static string GetSaveItemSavePath(int saveID, bool createDir = true)
     {
         if (GetSaveItem(saveID) == null) throw new Exception("JK:saveID 存档不存在");
-        
-        string saveDir = saveDirpath + "/" + saveID;
+
+        var saveDir = saveDirpath + "/" + saveID;
         // 确定文件夹是否存在
         if (!Directory.Exists(saveDir))
         {
             if (createDir)
-            {
                 Directory.CreateDirectory(saveDir);
-            }
             else
-            {
                 return null;
-            }
         }
 
         return saveDir;
@@ -223,18 +201,18 @@ public static partial class SaveManager
 
     private static void SaveObjectToFile(object saveObject, string filePath)
     {
-        using FileStream f = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.None);
+        using var f = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.None);
         binaryFormatter.Serialize(f, saveObject);
     }
 
     private static T LoadObjectByFile<T>(string filePath) where T : class
     {
         if (!File.Exists(filePath)) return null;
-        FileStream f = new FileStream(filePath, FileMode.Open);
+        var f = new FileStream(filePath, FileMode.Open);
         try
         {
             // 将内容解码成对象
-            T saveObject = (T)binaryFormatter.Deserialize(f);
+            var saveObject = (T)binaryFormatter.Deserialize(f);
             f.Dispose();
             return saveObject;
         }

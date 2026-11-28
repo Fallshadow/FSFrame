@@ -1,13 +1,25 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 public class MonoManager : ManagerBase<MonoManager>
 {
-    private Action updateEvent;
-    private Action lateUpdateEvent;
     private Action fixedUpdateEvent;
+    private Action lateUpdateEvent;
+    private Action updateEvent;
+
+    private void Update()
+    {
+        updateEvent?.Invoke();
+    }
+
+    private void FixedUpdate()
+    {
+        fixedUpdateEvent?.Invoke();
+    }
+
+    private void LateUpdate()
+    {
+        lateUpdateEvent?.Invoke();
+    }
 
     public void AddUpdateListener(Action action)
     {
@@ -37,18 +49,5 @@ public class MonoManager : ManagerBase<MonoManager>
     public void RemoveFixedUpdateListener(Action action)
     {
         fixedUpdateEvent -= action;
-    }
-
-    private void Update()
-    {
-        updateEvent?.Invoke();
-    }
-    private void LateUpdate()
-    {
-        lateUpdateEvent?.Invoke();
-    }
-    private void FixedUpdate()
-    {
-        fixedUpdateEvent?.Invoke();
     }
 }

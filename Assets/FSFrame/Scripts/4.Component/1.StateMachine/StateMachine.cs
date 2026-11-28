@@ -1,16 +1,15 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using System.Collections.Generic;
 
-public interface IStateMachineOwner { }
+public interface IStateMachineOwner
+{
+}
 
 // 状态机控制器
 [Pool]
 public class StateMachine
 {
-    // 当前状态
-    public int CurrStateType { get; private set; } = -1;
+    // 所有的状态 Key:状态枚举的值 Value:具体的状态
+    private readonly Dictionary<int, StateBase> stateDic = new();
 
     // 当前生效中的状态
     private StateBase currStateObj;
@@ -18,8 +17,8 @@ public class StateMachine
     // 宿主
     private IStateMachineOwner owner;
 
-    // 所有的状态 Key:状态枚举的值 Value:具体的状态
-    private Dictionary<int,StateBase> stateDic = new Dictionary<int, StateBase>();
+    // 当前状态
+    public int CurrStateType { get; private set; } = -1;
 
     // 初始化
     public void Init(IStateMachineOwner owner)
@@ -41,6 +40,7 @@ public class StateMachine
             currStateObj.RemoveLateUpdate(currStateObj.LateUpdate);
             currStateObj.RemoveFixedUpdate(currStateObj.FixedUpdate);
         }
+
         // 进入新状态
         currStateObj = GetState<T>(newStateType);
         CurrStateType = newStateType;
@@ -77,10 +77,7 @@ public class StateMachine
         currStateObj = null;
         // 处理缓存中所有状态的逻辑
         var enumerator = stateDic.GetEnumerator();
-        while (enumerator.MoveNext())
-        {
-            enumerator.Current.Value.UnInit();
-        }
+        while (enumerator.MoveNext()) enumerator.Current.Value.UnInit();
         stateDic.Clear();
     }
 

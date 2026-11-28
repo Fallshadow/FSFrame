@@ -1,35 +1,25 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 [Pool]
 public class TestObjPoolAttr
 {
-    
 }
 
 public class TestObjPool : MonoBehaviour
 {
+    // 只能一个一个来
+    private TestObjPoolPrefab testPrefab;
 
     // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        
     }
 
-    // 只能一个一个来
-    TestObjPoolPrefab testPrefab;
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            testPrefab = PoolManager.Instance.GetObject<TestObjPoolPrefab>();
-        }
-        
-        if (Input.GetKeyDown(KeyCode.D))
-        {
-            testPrefab.Dead();
-        }
+        if (Input.GetKeyDown(KeyCode.Space)) testPrefab = PoolManager.Instance.GetObject<TestObjPoolPrefab>();
+
+        if (Input.GetKeyDown(KeyCode.D)) testPrefab.Dead();
     }
 }

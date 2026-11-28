@@ -7,10 +7,12 @@ using UnityEngine.Video;
 public enum LanguageType
 {
     Chinese = 0,
-    English = 1,
+    English = 1
 }
 
-public interface ILocalizationResource { };
+public interface ILocalizationResource
+{
+}
 
 [Serializable]
 public class L_Text : ILocalizationResource
@@ -19,19 +21,19 @@ public class L_Text : ILocalizationResource
 }
 
 [Serializable]
-public class L_Image  : ILocalizationResource
+public class L_Image : ILocalizationResource
 {
     public Sprite content;
 }
 
 [Serializable]
-public class L_Audio : ILocalizationResource 
+public class L_Audio : ILocalizationResource
 {
     public AudioClip content;
 }
 
 [Serializable]
-public class L_Video : ILocalizationResource 
+public class L_Video : ILocalizationResource
 {
     public VideoClip content;
 }
@@ -40,21 +42,22 @@ public class L_Video : ILocalizationResource
 public class LocalizationData
 {
     [DictionaryDrawerSettings(DisplayMode = DictionaryDisplayOptions.OneLine, KeyLabel = "语言类型", ValueLabel = "资源内容")]
-    public Dictionary<LanguageType, ILocalizationResource> Content =  new Dictionary<LanguageType, ILocalizationResource>()
+    public Dictionary<LanguageType, ILocalizationResource> Content = new()
     {
-        {LanguageType.Chinese, null},
-        {LanguageType.English, null}
+        { LanguageType.Chinese, null },
+        { LanguageType.English, null }
     };
 }
 
-[CreateAssetMenu(fileName = "LocalizationSetting",  menuName = "FSFrame/本地化配置")]
+[CreateAssetMenu(fileName = "LocalizationSetting", menuName = "FSFrame/本地化配置")]
 public class LocalizationSetting : ConfigBase
 {
     [SerializeField]
     [DictionaryDrawerSettings(DisplayMode = DictionaryDisplayOptions.OneLine, KeyLabel = "情景空间", ValueLabel = "本地化数据")]
-    private Dictionary<string, Dictionary<string, LocalizationData>> content  = new Dictionary<string, Dictionary<string, LocalizationData>>();
+    private Dictionary<string, Dictionary<string, LocalizationData>> content = new();
 
-    public T GetLocalizationData<T>(string workSpace, string key, LanguageType language) where T : class, ILocalizationResource
+    public T GetLocalizationData<T>(string workSpace, string key, LanguageType language)
+        where T : class, ILocalizationResource
     {
         return content[workSpace][key].Content[language] as T;
     }

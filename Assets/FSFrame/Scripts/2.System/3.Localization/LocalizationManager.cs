@@ -3,33 +3,31 @@ using UnityEngine;
 
 public class LocalizationManager : ManagerBase<LocalizationManager>
 {
-        [SerializeField]
-        private LocalizationSetting localizationSetting;
-        
-        [SerializeField]
-        [OnValueChanged("UpdateLanguage")]
-        private LanguageType languageType;
+    [SerializeField] private LocalizationSetting localizationSetting;
 
-        public LanguageType LanguageType
-        {
-                get => languageType;
-                set
-                {
-                        languageType = value;
-                        UpdateLanguage();
-                }
-        }
+    [SerializeField] [OnValueChanged("UpdateLanguage")]
+    private LanguageType languageType;
 
-        private void UpdateLanguage()
+    public LanguageType LanguageType
+    {
+        get => languageType;
+        set
         {
-                #if UNITY_EDITOR
-                GameRoot.InitForEditor();
-                #endif
-                EventManager.EventTrigger("UpdateLanguage");
+            languageType = value;
+            UpdateLanguage();
         }
-        
-        public T GetLocalizationData<T>(string workSpace, string key)  where T : class, ILocalizationResource
-        {
-                return localizationSetting.GetLocalizationData<T>(workSpace, key, languageType);
-        }
+    }
+
+    private void UpdateLanguage()
+    {
+#if UNITY_EDITOR
+        GameRoot.InitForEditor();
+#endif
+        EventManager.EventTrigger("UpdateLanguage");
+    }
+
+    public T GetLocalizationData<T>(string workSpace, string key) where T : class, ILocalizationResource
+    {
+        return localizationSetting.GetLocalizationData<T>(workSpace, key, languageType);
+    }
 }

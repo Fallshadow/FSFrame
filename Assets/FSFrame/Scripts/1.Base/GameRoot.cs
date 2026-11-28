@@ -1,17 +1,15 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class GameRoot : SingletonMono<GameRoot>
 {
     /// <summary>
-    /// 框架设置
+    ///     框架设置
     /// </summary>
-    [SerializeField]
-    private GameSetting setting;
-    public GameSetting Setting { get { return setting; } }
+    [SerializeField] private GameSetting setting;
+
+    public GameSetting Setting => setting;
+
     protected override void Awake()
     {
         // 多场景测试方便，但是需要做这个检测防止重复
@@ -20,28 +18,26 @@ public class GameRoot : SingletonMono<GameRoot>
             Destroy(gameObject);
             return;
         }
+
         base.Awake();
         DontDestroyOnLoad(gameObject);
-        
+
         InitManager();
     }
 
     private void InitManager()
     {
-        ManagerBase[] managers = GetComponents<ManagerBase>();
-        for (int i = 0; i < managers.Length; i++)
-        {
-            managers[i].Init();
-        }
+        var managers = GetComponents<ManagerBase>();
+        for (var i = 0; i < managers.Length; i++) managers[i].Init();
     }
-    
-    #if UNITY_EDITOR
+
+#if UNITY_EDITOR
 
     [InitializeOnLoadMethod]
     public static void InitForEditor()
     {
         var gameRootGo = GameObject.Find("GameRoot");
-        if (Instance == null &&  gameRootGo != null)
+        if (Instance == null && gameRootGo != null)
         {
             EventManager.Clear();
             Instance = gameRootGo.GetComponent<GameRoot>();
@@ -49,6 +45,6 @@ public class GameRoot : SingletonMono<GameRoot>
             Instance.Setting.InitForEditor();
         }
     }
-    
-    #endif
+
+#endif
 }

@@ -4,38 +4,30 @@ using UnityEngine;
 
 public partial class PoolManager
 {
-    private readonly Dictionary<string, ObjectPoolData> objPoolDic = new Dictionary<string, ObjectPoolData>();
+    private readonly Dictionary<string, ObjectPoolData> objPoolDic = new();
 
 
     public T GetObject<T>() where T : class, new()
     {
         T obj;
-        foreach (var item in objPoolDic.Values)
-        {
-            Debug.Log("获取-队列数量" + item.PoolQueue.Count);
-        }
+        foreach (var item in objPoolDic.Values) Debug.Log("获取-队列数量" + item.PoolQueue.Count);
 
-        if (IsPoolHaveObject<T>(out string objName))
+        if (IsPoolHaveObject<T>(out var objName))
         {
             objName = typeof(T).FullName;
             obj = (T)objPoolDic[objName].GetObj();
             return obj;
         }
-        else
-        {
-            return new T();
-        }
+
+        return new T();
     }
 
     public void PushObject(object obj)
     {
-        foreach (var item in objPoolDic.Values)
-        {
-            Debug.Log("放进-队列数量" + item.PoolQueue.Count);
-        }
+        foreach (var item in objPoolDic.Values) Debug.Log("放进-队列数量" + item.PoolQueue.Count);
 
-        string objName = obj.GetType().FullName;
-        if (!objPoolDic.TryGetValue(objName, out ObjectPoolData poolData))
+        var objName = obj.GetType().FullName;
+        if (!objPoolDic.TryGetValue(objName, out var poolData))
         {
             poolData = new ObjectPoolData();
             objPoolDic.Add(objName, poolData);

@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -25,7 +24,7 @@ public enum FSEventType
     OnTriggerExit,
     OnTriggerEnter2D,
     OnTriggerStay2D,
-    OnTriggerExit2D,
+    OnTriggerExit2D
 }
 
 public interface IMouseEvent :
@@ -33,12 +32,34 @@ public interface IMouseEvent :
     IPointerClickHandler, IPointerDownHandler, IPointerUpHandler,
     IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    
 }
 
 // 可以添加鼠标，碰撞，触发等事件
 public class FSEventListener : MonoBehaviour, IMouseEvent
 {
+    private readonly Dictionary<FSEventType, IFSEventListenerEventInfos> eventInfoDic =
+        new(FSEventTypeEnumComparer.Instance);
+
+    private void TriggerAction<T>(FSEventType eventType, T eventData)
+    {
+        if (eventInfoDic.TryGetValue(eventType, out var value))
+            (value as FSEventListenerEventInfos<T>)?.TriggerEvent(eventData);
+    }
+
+    // 如果不这么做 会对每一个枚举进行装箱比较 费性能
+    private class FSEventTypeEnumComparer : Singleton<FSEventTypeEnumComparer>, IEqualityComparer<FSEventType>
+    {
+        public bool Equals(FSEventType x, FSEventType y)
+        {
+            return x == y;
+        }
+
+        public int GetHashCode(FSEventType obj)
+        {
+            return (int)obj;
+        }
+    }
+
     #region 内部类、接口等
 
     // 一次事件的数据包装类
@@ -48,7 +69,7 @@ public class FSEventListener : MonoBehaviour, IMouseEvent
         // object[] 事件的参数
         public Action<T, object[]> action;
         public object[] args;
-        
+
         public void Init(Action<T, object[]> action, object[] args)
         {
             this.action = action;
@@ -69,7 +90,7 @@ public class FSEventListener : MonoBehaviour, IMouseEvent
         }
     }
 
-    interface IFSEventListenerEventInfos
+    private interface IFSEventListenerEventInfos
     {
         void RemoveAllListener();
     }
@@ -78,12 +99,19 @@ public class FSEventListener : MonoBehaviour, IMouseEvent
     private class FSEventListenerEventInfos<T> : IFSEventListenerEventInfos
     {
         // 这个类型的所有事件
-        private List<FSEventListenerEventInfo<T>> eventList = new List<FSEventListenerEventInfo<T>>();
+        private readonly List<FSEventListenerEventInfo<T>> eventList = new();
+
+        public void RemoveAllListener()
+        {
+            for (var i = 0; i < eventList.Count; i++) eventList[i].Destory();
+            eventList.Clear();
+            this.FSObjectPushPool();
+        }
 
         // 添加事件
         public void AddListener(Action<T, object[]> action, params object[] args)
         {
-            FSEventListenerEventInfo<T> info = PoolManager.Instance.GetObject<FSEventListenerEventInfo<T>>();
+            var info = PoolManager.Instance.GetObject<FSEventListenerEventInfo<T>>();
             info.Init(action, args);
             eventList.Add(info);
         }
@@ -93,62 +121,31 @@ public class FSEventListener : MonoBehaviour, IMouseEvent
         // 而 EventManager 不一样，它那边一般不会有移除 ID 事件还要保留的某些的需求
         public void RemoveListener(Action<T, object[]> action, bool checkArgs = false, params object[] args)
         {
-            for (int i = 0; i < eventList.Count; i++)
-            {
+            for (var i = 0; i < eventList.Count; i++)
                 // 找到事件
                 if (eventList[i].action.Equals(action))
                 {
                     // 是否需要检查参数
                     if (checkArgs && args.Length > 0)
-                    {
                         // 参数如果不相等，找下一个
-                        if (!args.ArrayEquals(eventList[i].args)) continue;
-                    }
+                        if (!args.ArrayEquals(eventList[i].args))
+                            continue;
+
                     // 参数相同，或者不检查参数，都走移除
                     eventList[i].Destory();
                     eventList.RemoveAt(i);
                     return;
                 }
-            }
-        }
-
-        public void RemoveAllListener()
-        {
-            for (int i = 0; i < eventList.Count; i++)
-            {
-                eventList[i].Destory();
-            }
-            eventList.Clear();
-            this.FSObjectPushPool();
         }
 
         public void TriggerEvent(T eventData)
         {
-            for (int i = 0; i < eventList.Count; i++)
-            {
-                eventList[i].TriggerEvent(eventData);
-            }
+            for (var i = 0; i < eventList.Count; i++) eventList[i].TriggerEvent(eventData);
         }
     }
 
     #endregion
 
-    // 如果不这么做 会对每一个枚举进行装箱比较 费性能
-    private class FSEventTypeEnumComparer : Singleton<FSEventTypeEnumComparer>,IEqualityComparer<FSEventType>
-    {
-        public bool Equals(FSEventType x, FSEventType y)
-        {
-            return x == y;
-        }
-
-        public int GetHashCode(FSEventType obj)
-        {
-            return (int)obj;
-        }
-    }
-    
-    private Dictionary<FSEventType, IFSEventListenerEventInfos> eventInfoDic = new Dictionary<FSEventType, IFSEventListenerEventInfos>(FSEventTypeEnumComparer.Instance);
-    
     #region 外部的访问
 
     public void AddListener<T>(FSEventType eventType, Action<T, object[]> action, params object[] args)
@@ -159,18 +156,17 @@ public class FSEventListener : MonoBehaviour, IMouseEvent
         }
         else
         {
-            FSEventListenerEventInfos<T> infos = PoolManager.Instance.GetObject<FSEventListenerEventInfos<T>>();
+            var infos = PoolManager.Instance.GetObject<FSEventListenerEventInfos<T>>();
             infos.AddListener(action, args);
-            eventInfoDic.Add(eventType,  infos);
+            eventInfoDic.Add(eventType, infos);
         }
     }
 
-    public void RemoveListener<T>(FSEventType eventType, Action<T, object[]> action, bool checkArgs = false, params object[] args)
+    public void RemoveListener<T>(FSEventType eventType, Action<T, object[]> action, bool checkArgs = false,
+        params object[] args)
     {
         if (eventInfoDic.TryGetValue(eventType, out var value))
-        {
             (value as FSEventListenerEventInfos<T>)?.RemoveListener(action, checkArgs, args);
-        }
     }
 
     public void RemoveAllListener(FSEventType eventType)
@@ -181,27 +177,18 @@ public class FSEventListener : MonoBehaviour, IMouseEvent
             eventInfoDic.Remove(eventType);
         }
     }
-    
+
     public void RemoveAllListener()
     {
-        foreach (var infos in eventInfoDic.Values)
-        {
-            infos.RemoveAllListener();
-        }
-        
+        foreach (var infos in eventInfoDic.Values) infos.RemoveAllListener();
+
         eventInfoDic.Clear();
     }
+
     #endregion
 
-    private void TriggerAction<T>(FSEventType eventType, T eventData)
-    {
-        if (eventInfoDic.TryGetValue(eventType, out var value))
-        {
-            (value as FSEventListenerEventInfos<T>)?.TriggerEvent(eventData);
-        }
-    }
-    
     #region 鼠标事件
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         TriggerAction(FSEventType.OnMouseEnter, eventData);
@@ -242,16 +229,21 @@ public class FSEventListener : MonoBehaviour, IMouseEvent
     {
         TriggerAction(FSEventType.OnClickUp, eventData);
     }
+
     #endregion
+
     #region 碰撞事件
+
     private void OnCollisionEnter(Collision collision)
     {
         TriggerAction(FSEventType.OnCollisionEnter, collision);
     }
+
     private void OnCollisionStay(Collision collision)
     {
         TriggerAction(FSEventType.OnCollisionStay, collision);
     }
+
     private void OnCollisionExit(Collision collision)
     {
         TriggerAction(FSEventType.OnCollisionExit, collision);
@@ -266,37 +258,45 @@ public class FSEventListener : MonoBehaviour, IMouseEvent
     {
         TriggerAction(FSEventType.OnCollisionStay2D, collision);
     }
+
     private void OnCollisionExit2D(Collision2D collision)
     {
         TriggerAction(FSEventType.OnCollisionExit2D, collision);
     }
+
     #endregion
+
     #region 触发事件
+
     private void OnTriggerEnter(Collider other)
     {
         TriggerAction(FSEventType.OnTriggerEnter, other);
     }
+
     private void OnTriggerStay(Collider other)
     {
         TriggerAction(FSEventType.OnTriggerStay, other);
     }
+
     private void OnTriggerExit(Collider other)
     {
         TriggerAction(FSEventType.OnTriggerExit, other);
     }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         TriggerAction(FSEventType.OnTriggerEnter2D, collision);
     }
+
     private void OnTriggerStay2D(Collider2D collision)
     {
         TriggerAction(FSEventType.OnTriggerStay2D, collision);
     }
+
     private void OnTriggerExit2D(Collider2D collision)
     {
         TriggerAction(FSEventType.OnTriggerExit2D, collision);
     }
-
 
     #endregion
 }

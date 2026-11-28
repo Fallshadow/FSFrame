@@ -1,11 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-/// <summary>
-/// 单例模式的基类
-/// </summary>
-public class Singleton<T> where T : Singleton<T>, new()
+public abstract class Singleton<T> where T : Singleton<T>, new()
 {
     private static T _instance;
 
@@ -13,10 +6,7 @@ public class Singleton<T> where T : Singleton<T>, new()
     {
         get
         {
-            if (_instance == null)
-            {
-                _instance = new T();
-            }
+            if (_instance == null) _instance = new T();
 
             return _instance;
         }

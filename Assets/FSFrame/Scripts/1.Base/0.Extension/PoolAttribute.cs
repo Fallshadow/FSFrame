@@ -1,7 +1,6 @@
 using System;
 
-[AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]
+[AttributeUsage(AttributeTargets.Class)]
 public class PoolAttribute : Attribute
 {
-
 }
