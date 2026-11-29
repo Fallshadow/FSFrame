@@ -45,6 +45,12 @@ namespace FSFrame
                 Instance = gameRootGo.GetComponent<GameRoot>();
                 Instance.InitManager();
                 Instance.Setting.InitForEditor();
+                // 测试挂载在 root 下的窗口
+                UIWindowBase[] windows = Instance.transform.GetComponents<UIWindowBase>();
+                foreach (var window in windows)
+                {
+                    window.OnShow();
+                }
             }
         }
 

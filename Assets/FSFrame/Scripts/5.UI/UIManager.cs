@@ -46,6 +46,11 @@ namespace FSFrame
         {
             UITips.AddTips(info);
         }
+        
+        public void AddTipsByLocalization(string tipsKey)
+        {
+            UITips.AddTips(LocalizationManager.Instance.GetLocalizationData<L_Text>(LocalizationConstant.UITips, tipsKey).content);
+        }
 
 
         /// <summary>
@@ -108,6 +113,7 @@ namespace FSFrame
                 // 缓存则隐藏
                 if (info.isCache)
                 {
+                    info.objInstance.transform.SetAsFirstSibling();
                     info.objInstance.gameObject.SetActive(false);
                 }
                 // 不缓存则销毁

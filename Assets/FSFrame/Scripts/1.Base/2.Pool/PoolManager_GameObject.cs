@@ -31,7 +31,7 @@ namespace FSFrame
                 gameObj.name = prefabName;
             }
 
-            return null;
+            return gameObj;
         }
 
         public void PushGameObject(GameObject gameObj)

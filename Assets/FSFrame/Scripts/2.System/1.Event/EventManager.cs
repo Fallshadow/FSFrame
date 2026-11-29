@@ -5,7 +5,7 @@ namespace FSFrame
 {
     public static class EventManager
     {
-        private static readonly Dictionary<string, IEventInfo> eventInfoDic = new();
+        private static readonly Dictionary<int, IEventInfo> eventInfoDic = new();
 
         #region 内部接口、内部类
 
@@ -82,9 +82,9 @@ namespace FSFrame
 
         #region 添加事件监听
 
-        public static void AddEventListener(string eventName, Action action)
+        public static void AddEventListener(int eventID, Action action)
         {
-            if (eventInfoDic.TryGetValue(eventName, out var value))
+            if (eventInfoDic.TryGetValue(eventID, out var value))
             {
                 (value as EventInfo).action += action;
             }
@@ -92,13 +92,13 @@ namespace FSFrame
             {
                 var eventInfo = PoolManager.Instance.GetObject<EventInfo>();
                 eventInfo.Init(action);
-                eventInfoDic.Add(eventName, eventInfo);
+                eventInfoDic.Add(eventID, eventInfo);
             }
         }
 
-        public static void AddEventListener<T>(string eventName, Action<T> action)
+        public static void AddEventListener<T>(int eventID, Action<T> action)
         {
-            if (eventInfoDic.TryGetValue(eventName, out var value))
+            if (eventInfoDic.TryGetValue(eventID, out var value))
             {
                 (value as EventInfo<T>).action += action;
             }
@@ -106,13 +106,13 @@ namespace FSFrame
             {
                 var eventInfo = PoolManager.Instance.GetObject<EventInfo<T>>();
                 eventInfo.Init(action);
-                eventInfoDic.Add(eventName, eventInfo);
+                eventInfoDic.Add(eventID, eventInfo);
             }
         }
 
-        public static void AddEventListener<T1, T2>(string eventName, Action<T1, T2> action)
+        public static void AddEventListener<T1, T2>(int eventID, Action<T1, T2> action)
         {
-            if (eventInfoDic.TryGetValue(eventName, out var value))
+            if (eventInfoDic.TryGetValue(eventID, out var value))
             {
                 (value as EventInfo<T1, T2>).action += action;
             }
@@ -120,13 +120,13 @@ namespace FSFrame
             {
                 var eventInfo = PoolManager.Instance.GetObject<EventInfo<T1, T2>>();
                 eventInfo.Init(action);
-                eventInfoDic.Add(eventName, eventInfo);
+                eventInfoDic.Add(eventID, eventInfo);
             }
         }
 
-        public static void AddEventListener<T1, T2, T3>(string eventName, Action<T1, T2, T3> action)
+        public static void AddEventListener<T1, T2, T3>(int eventID, Action<T1, T2, T3> action)
         {
-            if (eventInfoDic.TryGetValue(eventName, out var value))
+            if (eventInfoDic.TryGetValue(eventID, out var value))
             {
                 (value as EventInfo<T1, T2, T3>).action += action;
             }
@@ -134,7 +134,7 @@ namespace FSFrame
             {
                 var eventInfo = PoolManager.Instance.GetObject<EventInfo<T1, T2, T3>>();
                 eventInfo.Init(action);
-                eventInfoDic.Add(eventName, eventInfo);
+                eventInfoDic.Add(eventID, eventInfo);
             }
         }
 
@@ -142,24 +142,24 @@ namespace FSFrame
 
         #region 触发事件
 
-        public static void EventTrigger(string eventName)
+        public static void EventTrigger(int eventID)
         {
-            if (eventInfoDic.TryGetValue(eventName, out var value)) (value as EventInfo).action?.Invoke();
+            if (eventInfoDic.TryGetValue(eventID, out var value)) (value as EventInfo).action?.Invoke();
         }
 
-        public static void EventTrigger<T>(string eventName, T arg)
+        public static void EventTrigger<T>(int eventID, T arg)
         {
-            if (eventInfoDic.TryGetValue(eventName, out var value)) (value as EventInfo<T>).action?.Invoke(arg);
+            if (eventInfoDic.TryGetValue(eventID, out var value)) (value as EventInfo<T>).action?.Invoke(arg);
         }
 
-        public static void EventTrigger<T1, T2>(string eventName, T1 arg1, T2 arg2)
+        public static void EventTrigger<T1, T2>(int eventID, T1 arg1, T2 arg2)
         {
-            if (eventInfoDic.TryGetValue(eventName, out var value)) (value as EventInfo<T1, T2>).action?.Invoke(arg1, arg2);
+            if (eventInfoDic.TryGetValue(eventID, out var value)) (value as EventInfo<T1, T2>).action?.Invoke(arg1, arg2);
         }
 
-        public static void EventTrigger<T1, T2, T3>(string eventName, T1 arg1, T2 arg2, T3 arg3)
+        public static void EventTrigger<T1, T2, T3>(int eventID, T1 arg1, T2 arg2, T3 arg3)
         {
-            if (eventInfoDic.TryGetValue(eventName, out var value))
+            if (eventInfoDic.TryGetValue(eventID, out var value))
                 (value as EventInfo<T1, T2, T3>).action?.Invoke(arg1, arg2, arg3);
         }
 
@@ -168,43 +168,43 @@ namespace FSFrame
 
         #region 取消事件的监听
 
-        public static void RemoveEventListener(string eventName, Action action)
+        public static void RemoveEventListener(int eventID, Action action)
         {
-            if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo).action -= action;
+            if (eventInfoDic.ContainsKey(eventID)) (eventInfoDic[eventID] as EventInfo).action -= action;
         }
 
-        public static void RemoveEventListener<T>(string eventName, Action<T> action)
+        public static void RemoveEventListener<T>(int eventID, Action<T> action)
         {
-            if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo<T>).action -= action;
+            if (eventInfoDic.ContainsKey(eventID)) (eventInfoDic[eventID] as EventInfo<T>).action -= action;
         }
 
-        public static void RemoveEventListener<T1, T2>(string eventName, Action<T1, T2> action)
+        public static void RemoveEventListener<T1, T2>(int eventID, Action<T1, T2> action)
         {
-            if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo<T1, T2>).action -= action;
+            if (eventInfoDic.ContainsKey(eventID)) (eventInfoDic[eventID] as EventInfo<T1, T2>).action -= action;
         }
 
-        public static void RemoveEventListener<T1, T2, T3>(string eventName, Action<T1, T2, T3> action)
+        public static void RemoveEventListener<T1, T2, T3>(int eventID, Action<T1, T2, T3> action)
         {
-            if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo<T1, T2, T3>).action -= action;
+            if (eventInfoDic.ContainsKey(eventID)) (eventInfoDic[eventID] as EventInfo<T1, T2, T3>).action -= action;
         }
 
         #endregion
 
         #region 移除事件
 
-        public static void RemoveEventListener(string eventName)
+        public static void RemoveEventListener(int eventID)
         {
-            if (eventInfoDic.ContainsKey(eventName))
+            if (eventInfoDic.ContainsKey(eventID))
             {
-                eventInfoDic[eventName].Destory();
-                eventInfoDic.Remove(eventName);
+                eventInfoDic[eventID].Destory();
+                eventInfoDic.Remove(eventID);
             }
         }
 
 
         public static void Clear()
         {
-            foreach (var eventName in eventInfoDic.Keys) eventInfoDic[eventName].Destory();
+            foreach (var eventID in eventInfoDic.Keys) eventInfoDic[eventID].Destory();
             eventInfoDic.Clear();
         }
 

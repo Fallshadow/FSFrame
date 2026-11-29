@@ -19,15 +19,15 @@ namespace FSFrame
         protected override void RegisterEventListener()
         {
             base.RegisterEventListener();
-            EventManager.AddEventListener<float>("LoadingSceneProgress", UpdateProgress);
-            EventManager.AddEventListener("LoadSceneSucceed", OnLoadSceneSucceed);
+            EventManager.AddEventListener<float>(GameEventID_SceneChange.LoadingProgress, UpdateProgress);
+            EventManager.AddEventListener(GameEventID_SceneChange.LoadingCompleted, OnLoadSceneSucceed);
         }
 
         protected override void CancelEventListener()
         {
             base.CancelEventListener();
-            EventManager.RemoveEventListener<float>("LoadingSceneProgress", UpdateProgress);
-            EventManager.RemoveEventListener("LoadSceneSucceed", OnLoadSceneSucceed);
+            EventManager.RemoveEventListener<float>(GameEventID_SceneChange.LoadingProgress, UpdateProgress);
+            EventManager.RemoveEventListener(GameEventID_SceneChange.LoadingCompleted, OnLoadSceneSucceed);
         }
 
         private void OnLoadSceneSucceed()

@@ -25,7 +25,7 @@ namespace FSFrame
 #if UNITY_EDITOR
             GameRoot.InitForEditor();
 #endif
-            EventManager.EventTrigger("UpdateLanguage");
+            EventManager.EventTrigger(GameEventID_UICommon.LocalizationUpdateLanguage);
         }
 
         public T GetLocalizationData<T>(string workSpace, string key) where T : class, ILocalizationResource

@@ -156,7 +156,7 @@ namespace FSFrame
         public void PlayBGAudio(string clipPath, bool loop = true, float volume = -1)
         {
             var clip = ResManager.LoadAsset<AudioClip>(clipPath);
-            PlayBGAudio(clipPath, loop, volume);
+            PlayBGAudio(clip, loop, volume);
         }
 
         #endregion

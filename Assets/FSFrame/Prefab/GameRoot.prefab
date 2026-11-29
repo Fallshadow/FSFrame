@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &515377662696470858
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1314169635293924770}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1314169635293924770
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515377662696470858}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8027842213504297857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &633945072766611452
 GameObject:
   m_ObjectHideFlags: 0
@@ -15,6 +46,7 @@ GameObject:
   - component: {fileID: 398861532251285522}
   - component: {fileID: 3204809163041701153}
   - component: {fileID: 3688840992775727299}
+  - component: {fileID: 3850885136429567252}
   m_Layer: 0
   m_Name: GameRoot
   m_TagString: Untagged
@@ -36,6 +68,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1143948974155436818}
+  - {fileID: 1314169635293924770}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7727736274509536670
@@ -107,9 +140,9 @@ MonoBehaviour:
   bgAudioSource: {fileID: 514510637213229904}
   prefab_AudioPlay: {fileID: 3389525094007582581, guid: 1a78e1c5d5167204ba3415f6c2eba15f,
     type: 3}
-  globalVolume: 0
-  bgVolume: 0
-  effectVolume: 0
+  globalVolume: 1
+  bgVolume: 1
+  effectVolume: 1
   isMute: 0
   isLoop: 0
 --- !u!114 &3688840992775727299
@@ -124,6 +157,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf918252e89941d38827ef12503d54a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3850885136429567252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633945072766611452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd837f69ebcbdbc448fced8abf848680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UILayers:
+  - root: {fileID: 6666414162423320349}
+    maskImage: {fileID: 5352918683711978477}
+  - root: {fileID: 6755914839044220870}
+    maskImage: {fileID: 7656836652567477073}
+  - root: {fileID: 3739276085706163671}
+    maskImage: {fileID: 5982611345052712793}
+  - root: {fileID: 6410247529910191642}
+    maskImage: {fileID: 6823052876541270106}
+  - root: {fileID: 134989071722965617}
+    maskImage: {fileID: 7245786330224613677}
+  UITips: {fileID: 4228601007308533457}
 --- !u!1 &1253259576490364031
 GameObject:
   m_ObjectHideFlags: 0
@@ -1136,7 +1193,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7397106001661828990
 RectTransform:
   m_ObjectHideFlags: 0

@@ -43,12 +43,12 @@ namespace FSFrame
 
         protected virtual void RegisterEventListener()
         {
-            EventManager.AddEventListener("UpdateLanguage", OnUpdateLanguage);
+            EventManager.AddEventListener(GameEventID_UICommon.LocalizationUpdateLanguage, OnUpdateLanguage);
         }
 
         protected virtual void CancelEventListener()
         {
-            EventManager.RemoveEventListener("UpdateLanguage", OnUpdateLanguage);
+            EventManager.RemoveEventListener(GameEventID_UICommon.LocalizationUpdateLanguage, OnUpdateLanguage);
         }
         protected virtual void OnUpdateLanguage() { }
     }

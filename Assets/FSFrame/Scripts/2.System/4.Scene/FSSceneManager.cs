@@ -23,11 +23,11 @@ namespace FSFrame
             while (ao.isDone == false)
             {
                 // 把加载进度分发到事件中心
-                EventManager.EventTrigger("LoadingSceneProgress", ao.progress);
+                EventManager.EventTrigger(GameEventID_SceneChange.LoadingProgress, ao.progress);
                 yield return ao.progress;
             }
 
-            EventManager.EventTrigger("LoadingSceneProgress", 1F);
+            EventManager.EventTrigger(GameEventID_SceneChange.LoadingProgress, 1F);
             callBack?.Invoke();
         }
     }
