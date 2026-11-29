@@ -5,19 +5,11 @@ using UnityEngine.UI;
 [UIElement(true, "UI/UIMainMenuWindow", 0)]
 public class UIMainMenuWindow : UIWindowBase
 {
-    [SerializeField] private Text title;
-    
     [SerializeField] private Button newGameButton;
     [SerializeField] private Button continueGameButton;
     [SerializeField] private Button rankButton;
     [SerializeField] private Button settingButton;
     [SerializeField] private Button exitButton;
-    
-    [SerializeField] private Text newGameButtonText;
-    [SerializeField] private Text continueGameButtonText;
-    [SerializeField] private Text rankButtonText;
-    [SerializeField] private Text settingButtonText;
-    [SerializeField] private Text exitButtonText;
 
     public override void Init()
     {
@@ -29,17 +21,6 @@ public class UIMainMenuWindow : UIWindowBase
         exitButton.onClick.AddListener(exitButton_OnClick);
     }
 
-    protected override void OnUpdateLanguage()
-    {
-        base.OnUpdateLanguage();
-        title.Localization(LocalizationConstant.UIMainMenuWindow, "title");
-        newGameButtonText.Localization(LocalizationConstant.UIMainMenuWindow, "newGameButtonText");
-        continueGameButtonText.Localization(LocalizationConstant.UIMainMenuWindow, "continueGameButtonText");
-        rankButtonText.Localization(LocalizationConstant.UIMainMenuWindow, "rankButtonText");
-        settingButtonText.Localization(LocalizationConstant.UIMainMenuWindow, "settingButtonText");
-        exitButtonText.Localization(LocalizationConstant.UIMainMenuWindow, "exitButtonText");
-    }
-    
     private void playButtonAudio()
     {
         AudioManager.Instance.PlayOneShot("Audio/Button",UIManager.Instance);

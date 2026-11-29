@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Video;
+#if UNITY_EDITOR
+using System.Linq;
+#endif
 
 namespace FSFrame
 {
@@ -63,5 +66,49 @@ namespace FSFrame
         {
             return content[workSpace][key].Content[language] as T;
         }
+
+        public bool TryGetText(string workSpace, string key, LanguageType language, out string text)
+        {
+            text = null;
+            if (!content.TryGetValue(workSpace, out var entries) || entries == null ||
+                !entries.TryGetValue(key, out var data) || data?.Content == null ||
+                !data.Content.TryGetValue(language, out var resource) || !(resource is L_Text value))
+                return false;
+
+            text = value.content;
+            return text != null;
+        }
+
+#if UNITY_EDITOR
+        public IEnumerable<string> GetTextWorkSpaces() => content.Keys;
+
+        public IEnumerable<string> GetTextKeys(string workSpace)
+        {
+            if (!content.TryGetValue(workSpace, out var entries) || entries == null) yield break;
+            foreach (var entry in entries)
+                if (entry.Value?.Content != null && entry.Value.Content.Values.Any(value => value is L_Text))
+                    yield return entry.Key;
+        }
+
+        public bool TryAddText(string workSpace, string key, string chinese, string english)
+        {
+            if (string.IsNullOrWhiteSpace(workSpace) || string.IsNullOrWhiteSpace(key) ||
+                string.IsNullOrWhiteSpace(chinese) || string.IsNullOrWhiteSpace(english)) return false;
+
+            if (!content.TryGetValue(workSpace, out var entries) || entries == null)
+                content[workSpace] = entries = new Dictionary<string, LocalizationData>();
+            if (entries.ContainsKey(key)) return false;
+
+            entries.Add(key, new LocalizationData
+            {
+                Content =
+                {
+                    [LanguageType.Chinese] = new L_Text { content = chinese },
+                    [LanguageType.English] = new L_Text { content = english }
+                }
+            });
+            return true;
+        }
+#endif
     }
 }

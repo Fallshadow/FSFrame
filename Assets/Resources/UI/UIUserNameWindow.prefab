@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 4082978421585754818}
   - component: {fileID: 2627943384613664591}
   - component: {fileID: 5537737635268017785}
+  - component: {fileID: 4550798593050163700}
   m_Layer: 5
   m_Name: UserNameTip
   m_TagString: Untagged
@@ -211,6 +212,7 @@ GameObject:
   - component: {fileID: 8955341713745254192}
   - component: {fileID: 1082815030888812131}
   - component: {fileID: 6597773444188392491}
+  - component: {fileID: 4000430474344378646}
   m_Layer: 5
   m_Name: TextConfirm
   m_TagString: Untagged
@@ -290,6 +292,7 @@ GameObject:
   - component: {fileID: 6525123035442312536}
   - component: {fileID: 6630946874263148238}
   - component: {fileID: 8174000066634719616}
+  - component: {fileID: 568002423066340149}
   m_Layer: 5
   m_Name: UserNameTitle
   m_TagString: Untagged
@@ -515,6 +518,7 @@ GameObject:
   - component: {fileID: 1384453448267982743}
   - component: {fileID: 6675450691592162339}
   - component: {fileID: 1505677023214657298}
+  - component: {fileID: 5639484196367988963}
   m_Layer: 5
   m_Name: TextBack
   m_TagString: Untagged
@@ -756,12 +760,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d04bbeb41e2143c49addd5f361a85483, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text_usernametitle: {fileID: 8174000066634719616}
   input_username: {fileID: 2331419809852689321}
   btn_back: {fileID: 3647488815676324568}
   btn_confirm: {fileID: 3798394375009019091}
-  text_back: {fileID: 1505677023214657298}
-  text_confirm: {fileID: 6597773444188392491}
 --- !u!1 &7443357538979040215
 GameObject:
   m_ObjectHideFlags: 0
@@ -841,3 +842,59 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: 
+--- !u!114 &568002423066340149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3491967299252910712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  workSpace: UIUserNameWindow
+  key: text_usernametitle
+--- !u!114 &5639484196367988963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4975407865750073598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  workSpace: UIUserNameWindow
+  key: text_back
+--- !u!114 &4000430474344378646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3436069906572727598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  workSpace: UIUserNameWindow
+  key: text_confirm
+--- !u!114 &4550798593050163700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2791606313525339755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  workSpace: UIUserNameWindow
+  key: input_username_placeholder

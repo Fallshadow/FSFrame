@@ -119,7 +119,7 @@ namespace FSFrame
                 // 不缓存则销毁
                 else
                 {
-                    Destroy(info.objInstance);
+                    Destroy(info.objInstance.gameObject);
                     info.objInstance = null;
                 }
                 UILayers[info.layerNum].OnClose();
