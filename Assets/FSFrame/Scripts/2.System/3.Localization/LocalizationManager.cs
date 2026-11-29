@@ -1,33 +1,36 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
 
-public class LocalizationManager : ManagerBase<LocalizationManager>
+namespace FSFrame
 {
-    [SerializeField] private LocalizationSetting localizationSetting;
-
-    [SerializeField] [OnValueChanged("UpdateLanguage")]
-    private LanguageType languageType;
-
-    public LanguageType LanguageType
+    public class LocalizationManager : ManagerBase<LocalizationManager>
     {
-        get => languageType;
-        set
+        [SerializeField] private LocalizationSetting localizationSetting;
+
+        [SerializeField] [OnValueChanged("UpdateLanguage")]
+        private LanguageType languageType;
+
+        public LanguageType LanguageType
         {
-            languageType = value;
-            UpdateLanguage();
+            get => languageType;
+            set
+            {
+                languageType = value;
+                UpdateLanguage();
+            }
         }
-    }
 
-    private void UpdateLanguage()
-    {
+        private void UpdateLanguage()
+        {
 #if UNITY_EDITOR
-        GameRoot.InitForEditor();
+            GameRoot.InitForEditor();
 #endif
-        EventManager.EventTrigger("UpdateLanguage");
-    }
+            EventManager.EventTrigger("UpdateLanguage");
+        }
 
-    public T GetLocalizationData<T>(string workSpace, string key) where T : class, ILocalizationResource
-    {
-        return localizationSetting.GetLocalizationData<T>(workSpace, key, languageType);
+        public T GetLocalizationData<T>(string workSpace, string key) where T : class, ILocalizationResource
+        {
+            return localizationSetting.GetLocalizationData<T>(workSpace, key, languageType);
+        }
     }
 }

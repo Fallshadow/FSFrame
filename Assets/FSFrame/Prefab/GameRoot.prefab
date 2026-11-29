@@ -421,6 +421,7 @@ GameObject:
   - component: {fileID: 4154891876456636428}
   - component: {fileID: 6757228068235188757}
   - component: {fileID: 75875178880047871}
+  - component: {fileID: 4228601007308533457}
   m_Layer: 5
   m_Name: Tips
   m_TagString: Untagged
@@ -477,6 +478,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4228601007308533457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3311002572832113132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3279647ea6949b4180273a732c037a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  infoText: {fileID: 7737905038184495100}
+  animator: {fileID: 75875178880047871}
 --- !u!1 &3610705711849929119
 GameObject:
   m_ObjectHideFlags: 0

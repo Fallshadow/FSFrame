@@ -1,6 +1,9 @@
 using System;
 
-[AttributeUsage(AttributeTargets.Class)]
-public class PoolAttribute : Attribute
+namespace FSFrame
 {
+    [AttributeUsage(AttributeTargets.Class)]
+    public class PoolAttribute : Attribute
+    {
+    }
 }

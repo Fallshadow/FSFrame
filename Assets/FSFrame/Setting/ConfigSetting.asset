@@ -24,7 +24,7 @@ MonoBehaviour:
     - Name: configDic
       Entry: 7
       Data: 0|UnityEngine.Rendering.SerializedDictionary`2[[System.String, mscorlib],[System.Collections.Generic.Dictionary`2[[System.Int32,
-        mscorlib],[ConfigBase, Assembly-CSharp]], mscorlib]], Unity.RenderPipelines.Core.Runtime
+        mscorlib],[FSFrame.ConfigBase, Assembly-CSharp]], mscorlib]], Unity.RenderPipelines.Core.Runtime
     - Name: comparer
       Entry: 7
       Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,

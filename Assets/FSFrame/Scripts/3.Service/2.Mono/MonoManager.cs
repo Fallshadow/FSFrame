@@ -1,53 +1,56 @@
 ﻿using System;
 
-public class MonoManager : ManagerBase<MonoManager>
+namespace FSFrame
 {
-    private Action fixedUpdateEvent;
-    private Action lateUpdateEvent;
-    private Action updateEvent;
-
-    private void Update()
+    public class MonoManager : ManagerBase<MonoManager>
     {
-        updateEvent?.Invoke();
-    }
+        private Action fixedUpdateEvent;
+        private Action lateUpdateEvent;
+        private Action updateEvent;
 
-    private void FixedUpdate()
-    {
-        fixedUpdateEvent?.Invoke();
-    }
+        private void Update()
+        {
+            updateEvent?.Invoke();
+        }
 
-    private void LateUpdate()
-    {
-        lateUpdateEvent?.Invoke();
-    }
+        private void FixedUpdate()
+        {
+            fixedUpdateEvent?.Invoke();
+        }
 
-    public void AddUpdateListener(Action action)
-    {
-        updateEvent += action;
-    }
+        private void LateUpdate()
+        {
+            lateUpdateEvent?.Invoke();
+        }
 
-    public void RemoveUpdateListener(Action action)
-    {
-        updateEvent -= action;
-    }
+        public void AddUpdateListener(Action action)
+        {
+            updateEvent += action;
+        }
 
-    public void AddLateUpdateListener(Action action)
-    {
-        lateUpdateEvent += action;
-    }
+        public void RemoveUpdateListener(Action action)
+        {
+            updateEvent -= action;
+        }
 
-    public void RemoveLateUpdateListener(Action action)
-    {
-        lateUpdateEvent -= action;
-    }
+        public void AddLateUpdateListener(Action action)
+        {
+            lateUpdateEvent += action;
+        }
 
-    public void AddFixedUpdateListener(Action action)
-    {
-        fixedUpdateEvent += action;
-    }
+        public void RemoveLateUpdateListener(Action action)
+        {
+            lateUpdateEvent -= action;
+        }
 
-    public void RemoveFixedUpdateListener(Action action)
-    {
-        fixedUpdateEvent -= action;
+        public void AddFixedUpdateListener(Action action)
+        {
+            fixedUpdateEvent += action;
+        }
+
+        public void RemoveFixedUpdateListener(Action action)
+        {
+            fixedUpdateEvent -= action;
+        }
     }
 }

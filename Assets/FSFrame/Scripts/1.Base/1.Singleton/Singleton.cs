@@ -1,14 +1,17 @@
-public abstract class Singleton<T> where T : Singleton<T>, new()
+namespace FSFrame
 {
-    private static T _instance;
-
-    public static T Instance
+    public abstract class Singleton<T> where T : Singleton<T>, new()
     {
-        get
-        {
-            if (_instance == null) _instance = new T();
+        private static T _instance;
 
-            return _instance;
+        public static T Instance
+        {
+            get
+            {
+                if (_instance == null) _instance = new T();
+
+                return _instance;
+            }
         }
     }
 }

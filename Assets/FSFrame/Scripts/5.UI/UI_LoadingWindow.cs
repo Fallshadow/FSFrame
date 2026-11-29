@@ -1,9 +1,10 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-namespace JKFrame
+
+namespace FSFrame
 {
     [UIElement(true, "UI/UI_LoadingWindow", 4)]
-    public class UI_LoadingWindow : UI_WindowBase
+    public class UI_LoadingWindow : UIWindowBase
     {
         [SerializeField]
         private Text progress_Text;
@@ -29,17 +30,11 @@ namespace JKFrame
             EventManager.RemoveEventListener("LoadSceneSucceed", OnLoadSceneSucceed);
         }
 
-        /// <summary>
-        /// 当场景加载成功
-        /// </summary>
         private void OnLoadSceneSucceed()
         {
             Close();
         }
-
-        /// <summary>
-        /// 更新进度
-        /// </summary>
+        
         private void UpdateProgress(float progressValue)
         {
             Debug.Log((int)(progressValue * 100) + "%");

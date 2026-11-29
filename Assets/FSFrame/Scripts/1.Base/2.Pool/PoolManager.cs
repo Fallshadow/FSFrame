@@ -1,22 +1,25 @@
 using UnityEngine;
 
-public partial class PoolManager : ManagerBase<PoolManager>
+namespace FSFrame
 {
-    public override void Init()
+    public partial class PoolManager : ManagerBase<PoolManager>
     {
-        base.Init();
-        Debug.Log("Pool Manager Init.");
-    }
-
-
-    public void ClearALL(bool clearGameObjPool = true, bool clearObjPool = true)
-    {
-        if (clearGameObjPool)
+        public override void Init()
         {
-            for (var i = 0; i < rootObj.transform.childCount; i++) Destroy(rootObj.transform.GetChild(0).gameObject);
-            gameObjPoolDic.Clear();
+            base.Init();
+            Debug.Log("Pool Manager Init.");
         }
 
-        if (clearObjPool) objPoolDic.Clear();
+
+        public void ClearALL(bool clearGameObjPool = true, bool clearObjPool = true)
+        {
+            if (clearGameObjPool)
+            {
+                for (var i = 0; i < rootObj.transform.childCount; i++) Destroy(rootObj.transform.GetChild(0).gameObject);
+                gameObjPoolDic.Clear();
+            }
+
+            if (clearObjPool) objPoolDic.Clear();
+        }
     }
 }

@@ -1,11 +1,8 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-namespace JKFrame
+namespace FSFrame
 {
-    /// <summary>
-    /// UI提示窗
-    /// </summary>
     public class UITips : MonoBehaviour
     {
         [SerializeField]
@@ -15,9 +12,6 @@ namespace JKFrame
         private Queue<string> tipsQue = new Queue<string>();
         private bool isShow = false;
 
-        /// <summary>
-        /// 添加提示
-        /// </summary>
         public void AddTips(string info)
         {
             tipsQue.Enqueue(info);
@@ -31,6 +25,7 @@ namespace JKFrame
                 animator.Play("Show", 0, 0);
             }
         }
+        
         #region 动画事件
         private void StartTips()
         {

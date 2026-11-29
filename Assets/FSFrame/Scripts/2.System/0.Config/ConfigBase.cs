@@ -1,5 +1,8 @@
 using Sirenix.OdinInspector;
 
-public class ConfigBase : SerializedScriptableObject
+namespace FSFrame
 {
+    public class ConfigBase : SerializedScriptableObject
+    {
+    }
 }

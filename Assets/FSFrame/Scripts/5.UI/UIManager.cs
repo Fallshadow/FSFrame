@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-namespace JKFrame
+namespace FSFrame
 {
     public class UIManager : ManagerBase<UIManager>
     {
-        #region 内部类
+        #region 内部类 Layer
         [Serializable]
         private class UILayer
         {
@@ -33,15 +33,12 @@ namespace JKFrame
             }
         }
         #endregion
-        /// <summary>
-        /// 元素资源库
-        /// </summary>
-        public Dictionary<Type, UIElement> UIElementDic { get { return GameRoot.Instance.GameSetting.UIElementDic; } }
+
+        public Dictionary<Type, UIElement> UIElementDic { get { return GameRoot.Instance.Setting.UIElementDic; } }
 
         [SerializeField]
         private UILayer[] UILayers;
 
-        // 提示窗
         [SerializeField]
         private UITips UITips;
 
@@ -56,7 +53,7 @@ namespace JKFrame
         /// </summary>
         /// <typeparam name="T">窗口类型</typeparam>
         /// <param name="layer">层级 -1等于不设置</param>
-        public T Show<T>(int layer = -1) where T : UI_WindowBase
+        public T Show<T>(int layer = -1) where T : UIWindowBase
         {
             return Show(typeof(T), layer) as T;
         }
@@ -66,7 +63,7 @@ namespace JKFrame
         /// </summary>
         /// <param name="type">窗口类型</param>
         /// <param name="layer">层级 -1等于不设置</param>
-        public UI_WindowBase Show(Type type, int layer = -1)
+        public UIWindowBase Show(Type type, int layer = -1)
         {
             if (UIElementDic.ContainsKey(type))
             {
@@ -83,7 +80,7 @@ namespace JKFrame
                 }
                 else
                 {
-                    UI_WindowBase window = ResManager.InstantiateForPrefab(info.prefab, UILayers[layerNum].root).GetComponent<UI_WindowBase>();
+                    UIWindowBase window = ResManager.InstantiateForPrefab(info.prefab, UILayers[layerNum].root).GetComponent<UIWindowBase>();
                     info.objInstance = window;
                     window.Init();
                     window.OnShow();
@@ -95,20 +92,12 @@ namespace JKFrame
             // 资源库中没有意味着不允许显示
             return null;
         }
-
-        /// <summary>
-        /// 关闭窗口
-        /// </summary>
-        /// <typeparam name="T">窗口类型</typeparam>
+        
         public void Close<T>()
         {
             Close(typeof(T));
         }
 
-        /// <summary>
-        /// 关闭窗口
-        /// </summary>
-        /// <typeparam name="Type">窗口类型</typeparam>
         public void Close(Type type)
         {
             if (UIElementDic.ContainsKey(type))
@@ -131,9 +120,6 @@ namespace JKFrame
             }
         }
 
-        /// <summary>
-        /// 关闭全部窗口
-        /// </summary>
         public void CloseAll()
         {
             // 处理缓存中所有状态的逻辑

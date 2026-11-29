@@ -1,16 +1,19 @@
 using System.Collections.Generic;
 
-public class ObjectPoolData
+namespace FSFrame
 {
-    public readonly Queue<object> PoolQueue = new();
-
-    public void PushObj(object obj)
+    public class ObjectPoolData
     {
-        PoolQueue.Enqueue(obj);
-    }
+        public readonly Queue<object> PoolQueue = new();
 
-    public object GetObj()
-    {
-        return PoolQueue.Dequeue();
+        public void PushObj(object obj)
+        {
+            PoolQueue.Enqueue(obj);
+        }
+
+        public object GetObj()
+        {
+            return PoolQueue.Dequeue();
+        }
     }
 }

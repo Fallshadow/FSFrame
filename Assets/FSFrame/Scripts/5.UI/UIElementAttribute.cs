@@ -1,5 +1,5 @@
 ﻿using System;
-namespace JKFrame
+namespace FSFrame
 {
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]
     /// <summary>

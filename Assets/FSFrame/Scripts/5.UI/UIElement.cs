@@ -1,6 +1,6 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
-namespace JKFrame
+namespace FSFrame
 {
     /// <summary>
     /// UI元素
@@ -13,10 +13,7 @@ namespace JKFrame
         public GameObject prefab;
         [LabelText("UI层级")]
         public int layerNum;
-        /// <summary>
-        /// 这个元素的窗口对象
-        /// </summary>
         [HideInInspector]
-        public UI_WindowBase objInstance;
+        public UIWindowBase objInstance;
     }
 }

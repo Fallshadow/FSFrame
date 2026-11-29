@@ -1,50 +1,53 @@
 using UnityEditor;
 using UnityEngine;
 
-public class GameRoot : SingletonMono<GameRoot>
+namespace FSFrame
 {
-    /// <summary>
-    ///     框架设置
-    /// </summary>
-    [SerializeField] private GameSetting setting;
-
-    public GameSetting Setting => setting;
-
-    protected override void Awake()
+    public class GameRoot : SingletonMono<GameRoot>
     {
-        // 多场景测试方便，但是需要做这个检测防止重复
-        if (Instance != null)
+        /// <summary>
+        ///     框架设置
+        /// </summary>
+        [SerializeField] private GameSetting setting;
+
+        public GameSetting Setting => setting;
+
+        protected override void Awake()
         {
-            Destroy(gameObject);
-            return;
+            // 多场景测试方便，但是需要做这个检测防止重复
+            if (Instance != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            base.Awake();
+            DontDestroyOnLoad(gameObject);
+
+            InitManager();
         }
 
-        base.Awake();
-        DontDestroyOnLoad(gameObject);
-
-        InitManager();
-    }
-
-    private void InitManager()
-    {
-        var managers = GetComponents<ManagerBase>();
-        for (var i = 0; i < managers.Length; i++) managers[i].Init();
-    }
+        private void InitManager()
+        {
+            var managers = GetComponents<ManagerBase>();
+            for (var i = 0; i < managers.Length; i++) managers[i].Init();
+        }
 
 #if UNITY_EDITOR
 
-    [InitializeOnLoadMethod]
-    public static void InitForEditor()
-    {
-        var gameRootGo = GameObject.Find("GameRoot");
-        if (Instance == null && gameRootGo != null)
+        [InitializeOnLoadMethod]
+        public static void InitForEditor()
         {
-            EventManager.Clear();
-            Instance = gameRootGo.GetComponent<GameRoot>();
-            Instance.InitManager();
-            Instance.Setting.InitForEditor();
+            var gameRootGo = GameObject.Find("GameRoot");
+            if (Instance == null && gameRootGo != null)
+            {
+                EventManager.Clear();
+                Instance = gameRootGo.GetComponent<GameRoot>();
+                Instance.InitManager();
+                Instance.Setting.InitForEditor();
+            }
         }
-    }
 
 #endif
+    }
 }

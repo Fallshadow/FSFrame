@@ -1,210 +1,213 @@
 ﻿using System;
 using System.Collections.Generic;
 
-public static class EventManager
+namespace FSFrame
 {
-    private static readonly Dictionary<string, IEventInfo> eventInfoDic = new();
-
-    #region 内部接口、内部类
-
-    private interface IEventInfo
+    public static class EventManager
     {
-        void Destory();
-    }
+        private static readonly Dictionary<string, IEventInfo> eventInfoDic = new();
 
-    private class EventInfo : IEventInfo
-    {
-        public Action action;
+        #region 内部接口、内部类
 
-        public void Destory()
+        private interface IEventInfo
         {
-            action = null;
-            this.FSObjectPushPool();
+            void Destory();
         }
 
-        public void Init(Action action)
+        private class EventInfo : IEventInfo
         {
-            this.action = action;
-        }
-    }
+            public Action action;
 
-    private class EventInfo<T> : IEventInfo
-    {
-        public Action<T> action;
+            public void Destory()
+            {
+                action = null;
+                this.FSObjectPushPool();
+            }
 
-        public void Destory()
-        {
-            action = null;
-            this.FSObjectPushPool();
-        }
-
-        public void Init(Action<T> action)
-        {
-            this.action = action;
-        }
-    }
-
-    private class EventInfo<T1, T2> : IEventInfo
-    {
-        public Action<T1, T2> action;
-
-        public void Destory()
-        {
-            action = null;
-            this.FSObjectPushPool();
+            public void Init(Action action)
+            {
+                this.action = action;
+            }
         }
 
-        public void Init(Action<T1, T2> action)
+        private class EventInfo<T> : IEventInfo
         {
-            this.action = action;
+            public Action<T> action;
+
+            public void Destory()
+            {
+                action = null;
+                this.FSObjectPushPool();
+            }
+
+            public void Init(Action<T> action)
+            {
+                this.action = action;
+            }
         }
-    }
 
-    private class EventInfo<T1, T2, T3> : IEventInfo
-    {
-        public Action<T1, T2, T3> action;
-
-        public void Destory()
+        private class EventInfo<T1, T2> : IEventInfo
         {
-            action = null;
-            this.FSObjectPushPool();
+            public Action<T1, T2> action;
+
+            public void Destory()
+            {
+                action = null;
+                this.FSObjectPushPool();
+            }
+
+            public void Init(Action<T1, T2> action)
+            {
+                this.action = action;
+            }
         }
 
-        public void Init(Action<T1, T2, T3> action)
+        private class EventInfo<T1, T2, T3> : IEventInfo
         {
-            this.action = action;
+            public Action<T1, T2, T3> action;
+
+            public void Destory()
+            {
+                action = null;
+                this.FSObjectPushPool();
+            }
+
+            public void Init(Action<T1, T2, T3> action)
+            {
+                this.action = action;
+            }
         }
-    }
 
-    #endregion
+        #endregion
 
-    #region 添加事件监听
+        #region 添加事件监听
 
-    public static void AddEventListener(string eventName, Action action)
-    {
-        if (eventInfoDic.TryGetValue(eventName, out var value))
+        public static void AddEventListener(string eventName, Action action)
         {
-            (value as EventInfo).action += action;
+            if (eventInfoDic.TryGetValue(eventName, out var value))
+            {
+                (value as EventInfo).action += action;
+            }
+            else
+            {
+                var eventInfo = PoolManager.Instance.GetObject<EventInfo>();
+                eventInfo.Init(action);
+                eventInfoDic.Add(eventName, eventInfo);
+            }
         }
-        else
+
+        public static void AddEventListener<T>(string eventName, Action<T> action)
         {
-            var eventInfo = PoolManager.Instance.GetObject<EventInfo>();
-            eventInfo.Init(action);
-            eventInfoDic.Add(eventName, eventInfo);
+            if (eventInfoDic.TryGetValue(eventName, out var value))
+            {
+                (value as EventInfo<T>).action += action;
+            }
+            else
+            {
+                var eventInfo = PoolManager.Instance.GetObject<EventInfo<T>>();
+                eventInfo.Init(action);
+                eventInfoDic.Add(eventName, eventInfo);
+            }
         }
-    }
 
-    public static void AddEventListener<T>(string eventName, Action<T> action)
-    {
-        if (eventInfoDic.TryGetValue(eventName, out var value))
+        public static void AddEventListener<T1, T2>(string eventName, Action<T1, T2> action)
         {
-            (value as EventInfo<T>).action += action;
+            if (eventInfoDic.TryGetValue(eventName, out var value))
+            {
+                (value as EventInfo<T1, T2>).action += action;
+            }
+            else
+            {
+                var eventInfo = PoolManager.Instance.GetObject<EventInfo<T1, T2>>();
+                eventInfo.Init(action);
+                eventInfoDic.Add(eventName, eventInfo);
+            }
         }
-        else
+
+        public static void AddEventListener<T1, T2, T3>(string eventName, Action<T1, T2, T3> action)
         {
-            var eventInfo = PoolManager.Instance.GetObject<EventInfo<T>>();
-            eventInfo.Init(action);
-            eventInfoDic.Add(eventName, eventInfo);
+            if (eventInfoDic.TryGetValue(eventName, out var value))
+            {
+                (value as EventInfo<T1, T2, T3>).action += action;
+            }
+            else
+            {
+                var eventInfo = PoolManager.Instance.GetObject<EventInfo<T1, T2, T3>>();
+                eventInfo.Init(action);
+                eventInfoDic.Add(eventName, eventInfo);
+            }
         }
-    }
 
-    public static void AddEventListener<T1, T2>(string eventName, Action<T1, T2> action)
-    {
-        if (eventInfoDic.TryGetValue(eventName, out var value))
+        #endregion
+
+        #region 触发事件
+
+        public static void EventTrigger(string eventName)
         {
-            (value as EventInfo<T1, T2>).action += action;
+            if (eventInfoDic.TryGetValue(eventName, out var value)) (value as EventInfo).action?.Invoke();
         }
-        else
+
+        public static void EventTrigger<T>(string eventName, T arg)
         {
-            var eventInfo = PoolManager.Instance.GetObject<EventInfo<T1, T2>>();
-            eventInfo.Init(action);
-            eventInfoDic.Add(eventName, eventInfo);
+            if (eventInfoDic.TryGetValue(eventName, out var value)) (value as EventInfo<T>).action?.Invoke(arg);
         }
-    }
 
-    public static void AddEventListener<T1, T2, T3>(string eventName, Action<T1, T2, T3> action)
-    {
-        if (eventInfoDic.TryGetValue(eventName, out var value))
+        public static void EventTrigger<T1, T2>(string eventName, T1 arg1, T2 arg2)
         {
-            (value as EventInfo<T1, T2, T3>).action += action;
+            if (eventInfoDic.TryGetValue(eventName, out var value)) (value as EventInfo<T1, T2>).action?.Invoke(arg1, arg2);
         }
-        else
+
+        public static void EventTrigger<T1, T2, T3>(string eventName, T1 arg1, T2 arg2, T3 arg3)
         {
-            var eventInfo = PoolManager.Instance.GetObject<EventInfo<T1, T2, T3>>();
-            eventInfo.Init(action);
-            eventInfoDic.Add(eventName, eventInfo);
+            if (eventInfoDic.TryGetValue(eventName, out var value))
+                (value as EventInfo<T1, T2, T3>).action?.Invoke(arg1, arg2, arg3);
         }
-    }
 
-    #endregion
-
-    #region 触发事件
-
-    public static void EventTrigger(string eventName)
-    {
-        if (eventInfoDic.TryGetValue(eventName, out var value)) (value as EventInfo).action?.Invoke();
-    }
-
-    public static void EventTrigger<T>(string eventName, T arg)
-    {
-        if (eventInfoDic.TryGetValue(eventName, out var value)) (value as EventInfo<T>).action?.Invoke(arg);
-    }
-
-    public static void EventTrigger<T1, T2>(string eventName, T1 arg1, T2 arg2)
-    {
-        if (eventInfoDic.TryGetValue(eventName, out var value)) (value as EventInfo<T1, T2>).action?.Invoke(arg1, arg2);
-    }
-
-    public static void EventTrigger<T1, T2, T3>(string eventName, T1 arg1, T2 arg2, T3 arg3)
-    {
-        if (eventInfoDic.TryGetValue(eventName, out var value))
-            (value as EventInfo<T1, T2, T3>).action?.Invoke(arg1, arg2, arg3);
-    }
-
-    #endregion
+        #endregion
 
 
-    #region 取消事件的监听
+        #region 取消事件的监听
 
-    public static void RemoveEventListener(string eventName, Action action)
-    {
-        if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo).action -= action;
-    }
-
-    public static void RemoveEventListener<T>(string eventName, Action<T> action)
-    {
-        if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo<T>).action -= action;
-    }
-
-    public static void RemoveEventListener<T1, T2>(string eventName, Action<T1, T2> action)
-    {
-        if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo<T1, T2>).action -= action;
-    }
-
-    public static void RemoveEventListener<T1, T2, T3>(string eventName, Action<T1, T2, T3> action)
-    {
-        if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo<T1, T2, T3>).action -= action;
-    }
-
-    #endregion
-
-    #region 移除事件
-
-    public static void RemoveEventListener(string eventName)
-    {
-        if (eventInfoDic.ContainsKey(eventName))
+        public static void RemoveEventListener(string eventName, Action action)
         {
-            eventInfoDic[eventName].Destory();
-            eventInfoDic.Remove(eventName);
+            if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo).action -= action;
         }
+
+        public static void RemoveEventListener<T>(string eventName, Action<T> action)
+        {
+            if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo<T>).action -= action;
+        }
+
+        public static void RemoveEventListener<T1, T2>(string eventName, Action<T1, T2> action)
+        {
+            if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo<T1, T2>).action -= action;
+        }
+
+        public static void RemoveEventListener<T1, T2, T3>(string eventName, Action<T1, T2, T3> action)
+        {
+            if (eventInfoDic.ContainsKey(eventName)) (eventInfoDic[eventName] as EventInfo<T1, T2, T3>).action -= action;
+        }
+
+        #endregion
+
+        #region 移除事件
+
+        public static void RemoveEventListener(string eventName)
+        {
+            if (eventInfoDic.ContainsKey(eventName))
+            {
+                eventInfoDic[eventName].Destory();
+                eventInfoDic.Remove(eventName);
+            }
+        }
+
+
+        public static void Clear()
+        {
+            foreach (var eventName in eventInfoDic.Keys) eventInfoDic[eventName].Destory();
+            eventInfoDic.Clear();
+        }
+
+        #endregion
     }
-
-
-    public static void Clear()
-    {
-        foreach (var eventName in eventInfoDic.Keys) eventInfoDic[eventName].Destory();
-        eventInfoDic.Clear();
-    }
-
-    #endregion
 }
