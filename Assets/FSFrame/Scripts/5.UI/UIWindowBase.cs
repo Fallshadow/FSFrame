@@ -25,12 +25,14 @@ namespace FSFrame
             RegisterEventListener();
         }
 
+        // 真的关闭需要执行的通用逻辑
         public virtual void Close()
         {
             UIManager.Instance.Close(Type);
             CancelEventListener();
         }
         
+        // 点击按钮需要做的事情
         public virtual void OnCloseClick()
         {
             Close();

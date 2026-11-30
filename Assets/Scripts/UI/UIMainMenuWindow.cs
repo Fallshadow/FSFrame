@@ -29,6 +29,7 @@ public class UIMainMenuWindow : UIWindowBase
     private void newGameButton_OnClick()
     {
         playButtonAudio();
+        Close();
         UIManager.Instance.Show<UIUserNameWindow>();
     }
     
@@ -40,6 +41,7 @@ public class UIMainMenuWindow : UIWindowBase
     }
 
     public void FocusContinueButton() => continueGameButton.Select();
+    public void FocusNewGameButton() => newGameButton.Select();
     
     private void rankButton_OnClick()
     {

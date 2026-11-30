@@ -21,7 +21,7 @@ public class UIUserNameWindow : UIWindowBase
     {
         if (input_username.text.Length < 1)
         {
-            UIManager.Instance.AddTipsByLocalization(LocalizationConstant.UserNamePleaseEnterTip);
+            UIManager.Instance.AddTipsByLocalization(LocalizationConstant.UITips.UserNamePleaseEnterTip);
         }
         else
         {
@@ -35,6 +35,7 @@ public class UIUserNameWindow : UIWindowBase
     {
         AudioManager.Instance.PlayOneShot("Audio/Button",UIManager.Instance);
         base.OnCloseClick();
+        UIManager.Instance.Show<UIMainMenuWindow>().FocusNewGameButton();
     }
 
     public override void Close()

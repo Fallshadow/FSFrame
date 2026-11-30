@@ -49,7 +49,8 @@ namespace FSFrame
         
         public void AddTipsByLocalization(string tipsKey)
         {
-            UITips.AddTips(LocalizationManager.Instance.GetLocalizationData<L_Text>(LocalizationConstant.UITips, tipsKey).content);
+            UITips.AddTips(LocalizationManager.Instance.GetLocalizationData<L_Text>(
+                LocalizationConstant.UITips.WorkSpace, tipsKey).content);
         }
 
 

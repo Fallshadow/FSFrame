@@ -3,7 +3,7 @@ using FSFrame;
 using UnityEngine;
 using UnityEngine.UI;
 
-[UIElement(true, "UI/UISaveSelectWindow", 0)]
+[UIElement(true, "UI/UISaveSelectWindow", 1)]
 public class UISaveSelectWindow : UIWindowBase
 {
     [SerializeField] private UIVirtualList saveList;
@@ -28,7 +28,8 @@ public class UISaveSelectWindow : UIWindowBase
     protected override void OnUpdateLanguage()
     {
         string slotName = LocalizationManager.Instance.GetLocalizationData<L_Text>(
-            nameof(UISaveSelectWindow), "slotName").content;
+            LocalizationConstant.UISaveSelectWindow.WorkSpace,
+            LocalizationConstant.UISaveSelectWindow.SlotName).content;
         saveList.SetItems(saves.Count, (row, index) =>
         {
             SaveItem save = saves[index];
