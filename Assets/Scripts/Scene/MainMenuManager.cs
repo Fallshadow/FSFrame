@@ -1,36 +1,44 @@
-using UnityEngine;
 using FSFrame;
 
 public class MainMenuManager : LogicManagerBase<MainMenuManager>
 {
+    private UIMainMenuWindow menu;
+
     private void Start()
     {
         AudioManager.Instance.PlayBGAudio("Audio/BG/Menu");
-        UIManager.Instance.Show<UIMainMenuWindow>();
+        menu = UIManager.Instance.Show<UIMainMenuWindow>();
+        RegisterEventListener();
+    }
+
+    protected override void OnEnable()
+    {
+        // 首次订阅放在 Start，等 GameRoot.Awake 初始化对象池。
+        if (menu != null) RegisterEventListener();
     }
     
     protected override void RegisterEventListener()
     {
         EventManager.AddEventListener<string>(GameEventID_MainMenu.StartGame, CreateNewSaveAndEnterGame);
+        EventManager.AddEventListener<SaveItem>(GameEventID_MainMenu.ContinueGame, EnterGame);
     }
 
     protected override void CancelEventListener()
     {
         EventManager.RemoveEventListener<string>(GameEventID_MainMenu.StartGame, CreateNewSaveAndEnterGame);
+        EventManager.RemoveEventListener<SaveItem>(GameEventID_MainMenu.ContinueGame, EnterGame);
     }
 
     private void CreateNewSaveAndEnterGame(string userName)
     {
-        SaveManager.CreateSaveItem();
-
-        Debug.Log("创建存档");
-        
-        EnterGame();
+        SaveItem save = SaveManager.CreateSaveItem(userName);
+        menu.Close();
+        EnterGame(save);
     }
 
-    private void EnterGame()
+    private void EnterGame(SaveItem save)
     {
-        Debug.Log("进入游戏");
+        GameSession.CurrentSave = save;
         FSSceneManager.LoadScene("Game");
     }
 }

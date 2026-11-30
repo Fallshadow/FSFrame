@@ -3,6 +3,7 @@
     private const int Group = 1 << 16;
 
     public const int StartGame = Group | 1;
+    public const int ContinueGame = Group | 2;
 }
 
 public static class GameEventID_SceneChange

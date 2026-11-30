@@ -20,6 +20,7 @@ namespace FSFrame
         }
 
         public int SaveID { get; private set; }
+        [field: OptionalField] public string DisplayName { get; internal set; }
         public DateTime LastSaveTime { get; private set; }
 
         public void UpdateTime(DateTime lastSaveTime)

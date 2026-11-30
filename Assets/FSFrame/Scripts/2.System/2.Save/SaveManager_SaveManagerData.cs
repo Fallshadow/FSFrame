@@ -33,9 +33,11 @@ namespace FSFrame
             return null;
         }
 
-        public static SaveItem CreateSaveItem()
+        public static SaveItem CreateSaveItem() => CreateSaveItem(null);
+
+        public static SaveItem CreateSaveItem(string displayName)
         {
-            var saveItem = new SaveItem(saveManagerData.currID, DateTime.Now);
+            var saveItem = new SaveItem(saveManagerData.currID, DateTime.Now) { DisplayName = displayName };
             saveManagerData.saveItemList.Add(saveItem);
             saveManagerData.currID++;
             SaveSaveMangerData();

@@ -35,8 +35,11 @@ public class UIMainMenuWindow : UIWindowBase
     private void continueGameButton_OnClick()
     {
         playButtonAudio();
-        
+        Close();
+        UIManager.Instance.Show<UISaveSelectWindow>();
     }
+
+    public void FocusContinueButton() => continueGameButton.Select();
     
     private void rankButton_OnClick()
     {
