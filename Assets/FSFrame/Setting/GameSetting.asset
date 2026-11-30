@@ -19,6 +19,7 @@ MonoBehaviour:
     - {fileID: 3900851746999444039, guid: e9179085fc9d6be42b61722cd8a2e5f8, type: 3}
     - {fileID: 1000, guid: e7d21a528a56432990e67f96a8f5744c, type: 3}
     - {fileID: 6461530305714453843, guid: 3369fd79e7ef0554f842fc5c63517835, type: 3}
+    - {fileID: 1000, guid: 6792922adcf343d42b863a2c8f54af6c, type: 3}
     - {fileID: 2786686680103941418, guid: 25e77eece3ddfcb419950615a17298fb, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
@@ -58,7 +59,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 4
+      Data: 5
     - Name: 
       Entry: 7
       Data: 
@@ -166,7 +167,7 @@ MonoBehaviour:
       Data: 10|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
-      Data: FSFrame.UI_LoadingWindow, Assembly-CSharp
+      Data: UISettingsWindow, Assembly-CSharp
     - Name: 
       Entry: 8
       Data: 
@@ -179,6 +180,39 @@ MonoBehaviour:
     - Name: prefab
       Entry: 10
       Data: 3
+    - Name: layerNum
+      Entry: 3
+      Data: 1
+    - Name: objInstance
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 7
+      Data: 12|System.RuntimeType, mscorlib
+    - Name: 
+      Entry: 1
+      Data: FSFrame.UILoadingWindow, Assembly-CSharp
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: $v
+      Entry: 7
+      Data: 13|FSFrame.UIElement, Assembly-CSharp
+    - Name: isCache
+      Entry: 5
+      Data: true
+    - Name: prefab
+      Entry: 10
+      Data: 4
     - Name: layerNum
       Entry: 3
       Data: 4

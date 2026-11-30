@@ -34,7 +34,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 4
+      Data: 5
     - Name: 
       Entry: 7
       Data: 
@@ -417,7 +417,7 @@ MonoBehaviour:
       Data: 27|FSFrame.L_Text, Assembly-CSharp
     - Name: content
       Entry: 1
-      Data: Setting
+      Data: Settings
     - Name: 
       Entry: 8
       Data: 
@@ -1178,6 +1178,313 @@ MonoBehaviour:
     - Name: content
       Entry: 1
       Data: Save {0}
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: UISettingsWindow
+    - Name: $v
+      Entry: 7
+      Data: 77|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[FSFrame.LocalizationData,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 78|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: master
+    - Name: $v
+      Entry: 7
+      Data: 79|FSFrame.LocalizationData, Assembly-CSharp
+    - Name: Content
+      Entry: 7
+      Data: 80|System.Collections.Generic.Dictionary`2[[FSFrame.LanguageType, Assembly-CSharp],[FSFrame.ILocalizationResource,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 81|System.Collections.Generic.EnumEqualityComparer`1[[FSFrame.LanguageType,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 7
+      Data: 82|FSFrame.L_Text, Assembly-CSharp
+    - Name: content
+      Entry: 1
+      Data: "\u5168\u5C40\u97F3\u91CF"
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 1
+    - Name: $v
+      Entry: 7
+      Data: 83|FSFrame.L_Text, Assembly-CSharp
+    - Name: content
+      Entry: 1
+      Data: Master Volume
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: music
+    - Name: $v
+      Entry: 7
+      Data: 84|FSFrame.LocalizationData, Assembly-CSharp
+    - Name: Content
+      Entry: 7
+      Data: 85|System.Collections.Generic.Dictionary`2[[FSFrame.LanguageType, Assembly-CSharp],[FSFrame.ILocalizationResource,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 81
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 7
+      Data: 86|FSFrame.L_Text, Assembly-CSharp
+    - Name: content
+      Entry: 1
+      Data: "\u80CC\u666F\u97F3\u4E50"
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 1
+    - Name: $v
+      Entry: 7
+      Data: 87|FSFrame.L_Text, Assembly-CSharp
+    - Name: content
+      Entry: 1
+      Data: Music Volume
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: effects
+    - Name: $v
+      Entry: 7
+      Data: 88|FSFrame.LocalizationData, Assembly-CSharp
+    - Name: Content
+      Entry: 7
+      Data: 89|System.Collections.Generic.Dictionary`2[[FSFrame.LanguageType, Assembly-CSharp],[FSFrame.ILocalizationResource,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 81
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 7
+      Data: 90|FSFrame.L_Text, Assembly-CSharp
+    - Name: content
+      Entry: 1
+      Data: "\u7279\u6548\u97F3\u91CF"
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 1
+    - Name: $v
+      Entry: 7
+      Data: 91|FSFrame.L_Text, Assembly-CSharp
+    - Name: content
+      Entry: 1
+      Data: Effects Volume
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: language
+    - Name: $v
+      Entry: 7
+      Data: 92|FSFrame.LocalizationData, Assembly-CSharp
+    - Name: Content
+      Entry: 7
+      Data: 93|System.Collections.Generic.Dictionary`2[[FSFrame.LanguageType, Assembly-CSharp],[FSFrame.ILocalizationResource,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 81
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 7
+      Data: 94|FSFrame.L_Text, Assembly-CSharp
+    - Name: content
+      Entry: 1
+      Data: "\u6E38\u620F\u8BED\u8A00"
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 1
+    - Name: $v
+      Entry: 7
+      Data: 95|FSFrame.L_Text, Assembly-CSharp
+    - Name: content
+      Entry: 1
+      Data: Language
     - Name: 
       Entry: 8
       Data: 

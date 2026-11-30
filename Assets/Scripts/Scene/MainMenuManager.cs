@@ -6,6 +6,7 @@ public class MainMenuManager : LogicManagerBase<MainMenuManager>
 
     private void Start()
     {
+        GamePreferences.Restore();
         AudioManager.Instance.PlayBGAudio("Audio/BG/Menu");
         menu = UIManager.Instance.Show<UIMainMenuWindow>();
         RegisterEventListener();
