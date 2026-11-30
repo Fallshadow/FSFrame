@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace FSFrame
 {
     [UIElement(true, "UI/UI_LoadingWindow", 4)]
-    public class UI_LoadingWindow : UIWindowBase
+    public class UILoadingWindow : UIWindowBase
     {
         [SerializeField]
         private Text progress_Text;
@@ -39,7 +39,7 @@ namespace FSFrame
         {
             Debug.Log((int)(progressValue * 100) + "%");
             progress_Text.text = (int)(progressValue * 100) + "%";
-            fill_Image.fillAmount = 0;
+            fill_Image.fillAmount = (int)(progressValue * 100);
         }
     }
 }
