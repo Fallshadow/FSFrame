@@ -67,18 +67,6 @@ namespace FSFrame
             return content[workSpace][key].Content[language] as T;
         }
 
-        public bool TryGetText(string workSpace, string key, LanguageType language, out string text)
-        {
-            text = null;
-            if (!content.TryGetValue(workSpace, out var entries) || entries == null ||
-                !entries.TryGetValue(key, out var data) || data?.Content == null ||
-                !data.Content.TryGetValue(language, out var resource) || !(resource is L_Text value))
-                return false;
-
-            text = value.content;
-            return text != null;
-        }
-
 #if UNITY_EDITOR
         public IEnumerable<string> GetTextWorkSpaces() => content.Keys;
 

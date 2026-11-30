@@ -6,6 +6,7 @@ namespace FSFrame
     public class LocalizationManager : ManagerBase<LocalizationManager>
     {
         [SerializeField] private LocalizationSetting localizationSetting;
+        public LocalizationSetting Setting => localizationSetting;
 
         [SerializeField] [OnValueChanged("UpdateLanguage")]
         private LanguageType languageType;

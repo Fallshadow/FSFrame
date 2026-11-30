@@ -1,13 +1,14 @@
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace FSFrame
 {
     [CustomEditor(typeof(LocalizedText))]
-    public class LocalizedTextEditor : Editor
+    [CanEditMultipleObjects]
+    public class LocalizedTextEditor : UnityEditor.UI.TextEditor
     {
+        private static readonly string[] PreviewOptions = { "原文", "中文", "English" };
         private LocalizationSetting setting;
         private bool useSceneSetting;
         private SerializedProperty workSpace;
@@ -16,15 +17,26 @@ namespace FSFrame
         private string newWorkSpace, newKey, chinese, english;
         private string error;
 
-        private void OnEnable()
+        static LocalizedTextEditor()
         {
+            ObjectChangeEvents.changesPublished += OnAssetsChanged;
+            EditorApplication.playModeStateChanged += state =>
+            {
+                if (state == PlayModeStateChange.ExitingEditMode && LocalizedText.PreviewLanguage.HasValue)
+                    SetPreview(null, null);
+            };
+        }
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
             workSpace = serializedObject.FindProperty("workSpace");
             key = serializedObject.FindProperty("key");
             var label = (LocalizedText)target;
             newWorkSpace = string.IsNullOrEmpty(workSpace.stringValue)
                 ? label.GetComponentInParent<UIWindowBase>(true)?.GetType().Name
                 : workSpace.stringValue;
-            chinese = label.GetComponent<Text>().text;
+            chinese = serializedObject.FindProperty("m_Text").stringValue;
 
             var settings = FindObjectsOfType<LocalizationManager>(true)
                 .Select(manager => manager.Setting).Where(asset => asset != null).Distinct().ToArray();
@@ -41,8 +53,23 @@ namespace FSFrame
 
         public override void OnInspectorGUI()
         {
+            base.OnInspectorGUI();
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("本地化", EditorStyles.boldLabel);
+
+            EditorGUI.BeginChangeCheck();
             using (new EditorGUI.DisabledScope(useSceneSetting && setting != null))
                 setting = (LocalizationSetting)EditorGUILayout.ObjectField("语言表", setting, typeof(LocalizationSetting), false);
+            if (EditorGUI.EndChangeCheck() && LocalizedText.PreviewLanguage.HasValue)
+                SetPreview(setting, LocalizedText.PreviewLanguage);
+            if (!EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                var language = LocalizedText.PreviewLanguage;
+                int currentPreview = language.HasValue ? (int)language.Value + 1 : 0;
+                int selectedPreview = EditorGUILayout.Popup("编辑器预览（全局）", currentPreview, PreviewOptions);
+                if (selectedPreview != currentPreview)
+                    SetPreview(setting, selectedPreview == 0 ? (LanguageType?)null : (LanguageType)(selectedPreview - 1));
+            }
             if (setting == null)
             {
                 EditorGUILayout.HelpBox("请选择游戏使用的 LocalizationSetting。", MessageType.Info);
@@ -58,16 +85,49 @@ namespace FSFrame
             string first = current < 0 && !string.IsNullOrEmpty(key.stringValue)
                 ? $"缺少词条：{workSpace.stringValue}/{key.stringValue}" : "未绑定";
             var options = new[] { first }.Concat(entries.Select(entry => $"{entry.space}/{entry.term}")).ToArray();
+            EditorGUI.showMixedValue = workSpace.hasMultipleDifferentValues || key.hasMultipleDifferentValues;
+            EditorGUI.BeginChangeCheck();
             int selected = EditorGUILayout.Popup("文本词条", current + 1, options);
-            if (selected != current + 1)
+            if (EditorGUI.EndChangeCheck())
             {
                 workSpace.stringValue = selected == 0 ? "" : entries[selected - 1].space;
                 key.stringValue = selected == 0 ? "" : entries[selected - 1].term;
             }
+            EditorGUI.showMixedValue = false;
 
             showNewEntry = EditorGUILayout.Foldout(showNewEntry, "新建词条", true);
             if (showNewEntry) DrawNewEntry();
             serializedObject.ApplyModifiedProperties();
+        }
+
+        private static void SetPreview(LocalizationSetting table, LanguageType? language)
+        {
+            LocalizedText.PreviewLanguage = table == null ? null : language;
+            LocalizedText.PreviewSetting = LocalizedText.PreviewLanguage.HasValue ? table : null;
+            RefreshPreview();
+        }
+
+        private static void OnAssetsChanged(ref ObjectChangeEventStream changes)
+        {
+            var table = LocalizedText.PreviewSetting;
+            if (table == null) return;
+            for (int i = 0; i < changes.length; i++)
+            {
+                if (changes.GetEventType(i) != ObjectChangeKind.ChangeAssetObjectProperties) continue;
+                changes.GetChangeAssetObjectPropertiesEvent(i, out var change);
+                if (change.instanceId != table.GetInstanceID()) continue;
+                RefreshPreview();
+                return;
+            }
+        }
+
+        private static void RefreshPreview()
+        {
+            foreach (var label in Resources.FindObjectsOfTypeAll<LocalizedText>())
+                if (label.gameObject.scene.IsValid() && !EditorUtility.IsPersistent(label)) label.SetAllDirty();
+
+            EditorApplication.QueuePlayerLoopUpdate();
+            SceneView.RepaintAll();
         }
 
         private void DrawNewEntry()

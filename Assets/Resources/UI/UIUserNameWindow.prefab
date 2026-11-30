@@ -132,7 +132,6 @@ GameObject:
   - component: {fileID: 4082978421585754818}
   - component: {fileID: 2627943384613664591}
   - component: {fileID: 5537737635268017785}
-  - component: {fileID: 4550798593050163700}
   m_Layer: 5
   m_Name: UserNameTip
   m_TagString: Untagged
@@ -176,11 +175,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2791606313525339755}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 0.5}
+  m_Color: {r: 0.20754719, g: 0.20754719, b: 0.20754719, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -189,18 +188,20 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 40
+    m_FontSize: 32
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 4
-    m_MaxSize: 60
+    m_MinSize: 3
+    m_MaxSize: 40
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Enter UserName...
+  m_Text: 456486
+  workSpace: UIUserNameWindow
+  key: input_username_placeholder
 --- !u!1 &3436069906572727598
 GameObject:
   m_ObjectHideFlags: 0
@@ -212,7 +213,6 @@ GameObject:
   - component: {fileID: 8955341713745254192}
   - component: {fileID: 1082815030888812131}
   - component: {fileID: 6597773444188392491}
-  - component: {fileID: 4000430474344378646}
   m_Layer: 5
   m_Name: TextConfirm
   m_TagString: Untagged
@@ -256,11 +256,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3436069906572727598}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.11320752, g: 0.11320752, b: 0.11320752, a: 1}
+  m_Color: {r: 0.254717, g: 0.254717, b: 0.254717, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -273,14 +273,16 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 4
-    m_MaxSize: 80
+    m_MaxSize: 60
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u786E\u5B9A\n"
+  m_Text: 
+  workSpace: UIUserNameWindow
+  key: text_confirm
 --- !u!1 &3491967299252910712
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,7 +294,6 @@ GameObject:
   - component: {fileID: 6525123035442312536}
   - component: {fileID: 6630946874263148238}
   - component: {fileID: 8174000066634719616}
-  - component: {fileID: 568002423066340149}
   m_Layer: 5
   m_Name: UserNameTitle
   m_TagString: Untagged
@@ -336,7 +337,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3491967299252910712}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -353,14 +354,16 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 4
-    m_MaxSize: 40
+    m_MaxSize: 60
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6635\u79F0"
+  m_Text: 
+  workSpace: UIUserNameWindow
+  key: text_usernametitle
 --- !u!1 &4786359164042444855
 GameObject:
   m_ObjectHideFlags: 0
@@ -518,7 +521,6 @@ GameObject:
   - component: {fileID: 1384453448267982743}
   - component: {fileID: 6675450691592162339}
   - component: {fileID: 1505677023214657298}
-  - component: {fileID: 5639484196367988963}
   m_Layer: 5
   m_Name: TextBack
   m_TagString: Untagged
@@ -562,11 +564,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 4975407865750073598}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.11320752, g: 0.11320752, b: 0.11320752, a: 1}
+  m_Color: {r: 0.254717, g: 0.254717, b: 0.254717, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -579,14 +581,16 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 4
-    m_MaxSize: 80
+    m_MaxSize: 60
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u8FD4\u56DE\n"
+  m_Text: 
+  workSpace: UIUserNameWindow
+  key: text_back
 --- !u!1 &5277469596929216404
 GameObject:
   m_ObjectHideFlags: 0
@@ -842,59 +846,3 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: 
---- !u!114 &568002423066340149
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3491967299252910712}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  workSpace: UIUserNameWindow
-  key: text_usernametitle
---- !u!114 &5639484196367988963
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4975407865750073598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  workSpace: UIUserNameWindow
-  key: text_back
---- !u!114 &4000430474344378646
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3436069906572727598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  workSpace: UIUserNameWindow
-  key: text_confirm
---- !u!114 &4550798593050163700
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2791606313525339755}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4e0a499ccce4b05a06b7a55a6acda07, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  workSpace: UIUserNameWindow
-  key: input_username_placeholder
