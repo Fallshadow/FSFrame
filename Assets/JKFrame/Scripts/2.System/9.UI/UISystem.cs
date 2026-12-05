@@ -11,9 +11,27 @@ namespace JKFrame
     public class UISystem : MonoBehaviour
     {
         private static UISystem instance;
+        private bool windowStateDirty;
+
         public static void Init()
         {
             instance = JKFrameRoot.RootTransform.GetComponentInChildren<UISystem>();
+            NotifyWindowStateChanged();
+        }
+
+        internal static void NotifyWindowStateChanged()
+        {
+            if (instance != null) instance.windowStateDirty = true;
+        }
+
+        private void LateUpdate()
+        {
+            if (!windowStateDirty) return;
+            windowStateDirty = false;
+            foreach (var layer in uiLayers)
+            {
+                layer.RefreshMask();
+            }
         }
         #region 内部类
         [Serializable]
@@ -22,28 +40,25 @@ namespace JKFrame
             public Transform root;
             public bool enableMask = true;
             public Image maskImage;
-            private int count = 0;
-            public void OnWindowShow()
+
+            public void RefreshMask()
             {
-                count += 1;
-                Update();
-            }
-            public void OnWindowClose()
-            {
-                count -= 1;
-                Update();
-            }
-            private void Update()
-            {
-                if (enableMask == false) return;
-                maskImage.raycastTarget = count != 0;
-                int posIndex = root.childCount - 2;
-                maskImage.transform.SetSiblingIndex(posIndex < 0 ? 0 : posIndex);
-            }
-            public void Reset()
-            {
-                count = 0;
-                Update();
+                if (!enableMask || root == null || maskImage == null) return;
+
+                Transform mask = maskImage.transform;
+                for (int i = root.childCount - 1; i >= 0; i--)
+                {
+                    Transform child = root.GetChild(i);
+                    if (!child.gameObject.activeInHierarchy || !child.TryGetComponent<UI_WindowBase>(out _)) continue;
+
+                    maskImage.raycastTarget = true;
+                    // 遮罩移到最上方激活窗口的正下方，计算位置时扣除遮罩自身占用的索引。
+                    int maskIndex = mask.GetSiblingIndex();
+                    int targetIndex = maskIndex < i ? i - 1 : i;
+                    if (maskIndex != targetIndex) mask.SetSiblingIndex(targetIndex);
+                    return;
+                }
+                maskImage.raycastTarget = false;
             }
         }
         #endregion
@@ -279,11 +294,6 @@ namespace JKFrame
             // 实例化实例或者获取到实例，保证窗口实例存在
             if (windowData.instance != null)
             {
-                // 原本就激活使用状态，避免内部计数问题，进行一次层关闭
-                if (windowData.instance.UIEnable)
-                {
-                    UILayers[windowData.layerNum].OnWindowClose();
-                }
                 windowData.instance.gameObject.SetActive(true);
                 windowData.instance.transform.SetParent(UILayers[layerNum].root);
                 windowData.instance.transform.SetAsLastSibling();
@@ -297,7 +307,7 @@ namespace JKFrame
                 window.ShowGeneralLogic(layerNum);
             }
             windowData.layerNum = layerNum;
-            UILayers[layerNum].OnWindowShow();
+            NotifyWindowStateChanged();
             return windowData.instance;
         }
 
@@ -307,17 +317,12 @@ namespace JKFrame
             // 实例化实例或者获取到实例，保证窗口实例存在
             if (windowData.instance != null)
             {
-                // 原本就激活使用状态，避免内部计数问题，进行一次层关闭
-                if (windowData.instance.UIEnable)
-                {
-                    UILayers[windowData.layerNum].OnWindowClose();
-                }
                 windowData.instance.gameObject.SetActive(true);
                 windowData.instance.transform.SetParent(UILayers[layerNum].root);
                 windowData.instance.transform.SetAsLastSibling();
                 windowData.instance.ShowGeneralLogic(layerNum);
                 windowData.layerNum = layerNum;
-                UILayers[layerNum].OnWindowShow();
+                NotifyWindowStateChanged();
                 callback?.Invoke(windowData.instance);
             }
             else
@@ -329,7 +334,7 @@ namespace JKFrame
                         window.Init();
                         window.ShowGeneralLogic(layerNum);
                         windowData.layerNum = layerNum;
-                        UILayers[layerNum].OnWindowShow();
+                        NotifyWindowStateChanged();
                         callback?.Invoke(windowData.instance);
                     }
                     , UILayers[layerNum].root, windowKey);
@@ -474,11 +479,10 @@ namespace JKFrame
         {
             if (TryGetUIWindowData(windowKey, out UIWindowData windowData))
             {
-                if (windowData.instance != null && CloseWindow(windowData, destroy))
+                if (windowData.instance == null || !CloseWindow(windowData, destroy))
                 {
-                    UILayers[windowData.layerNum].OnWindowClose();
+                    JKLog.Warning("JKFrame:您需要关闭的窗口不存在或已经关闭");
                 }
-                else JKLog.Warning("JKFrame:您需要关闭的窗口不存在或已经关闭");
             }
             else JKLog.Warning("JKFrame:未查询到UIWindowData");
         }
@@ -507,16 +511,8 @@ namespace JKFrame
         /// </summary>
         public static bool TryClose(string windowKey, bool destroy = false)
         {
-            if (TryGetUIWindowData(windowKey, out UIWindowData windowData))
-            {
-                if (windowData.instance != null && CloseWindow(windowData, destroy))
-                {
-                    UILayers[windowData.layerNum].OnWindowClose();
-                    return true;
-                }
-                else return false;
-            }
-            else return false;
+            return TryGetUIWindowData(windowKey, out UIWindowData windowData)
+                && windowData.instance != null && CloseWindow(windowData, destroy);
         }
 
 
@@ -540,6 +536,7 @@ namespace JKFrame
                     DestroyImmediate(windowData.instance.gameObject);
                     windowData.instance = null;
                 }
+                NotifyWindowStateChanged();
                 return true;
             }
             else
@@ -560,10 +557,6 @@ namespace JKFrame
                 {
                     CloseWindow(item, destroy);
                 }
-            }
-            for (int i = 0; i < UILayers.Length; i++)
-            {
-                UILayers[i].Reset();
             }
         }
         #endregion

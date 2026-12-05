@@ -1,0 +1,11 @@
+{
+    "name": "FSFrame.TestUI.PlayModeTests",
+    "references": [
+        "FSFrame.TestUI",
+        "JKFrame",
+        "UnityEngine.UI"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

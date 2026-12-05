@@ -1,0 +1,4 @@
+{
+    "name": "FSFrame.TestUI",
+    "references": ["JKFrame", "UnityEngine.UI"]
+}
